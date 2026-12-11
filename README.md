@@ -16,6 +16,13 @@ I connect business questions with reliable data preparation, clear reporting, an
 
 ## 🛠️ Tech Stack
 
+![Power BI](https://img.shields.io/badge/Power%20BI-F2C811?style=flat-square&logo=powerbi&logoColor=000000)
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![SQL](https://img.shields.io/badge/SQL-4479A1?style=flat-square)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=000000)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
+![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
+
 ### Business intelligence & reporting · professional experience
 
 Power BI · DAX · Power Query · Excel · SQL · SAP and Salesforce data · KPI reporting · Operational analysis · Forecasting · Data preparation and quality · Star schema · Import and DirectQuery models · Reporting automation
@@ -85,4 +92,3 @@ In internal reporting work, I improved a Power BI refresh from more than 25 minu
 ## 🌱 Current Direction
 
 My MSc research direction is reliable electricity-demand forecasting. The thesis evaluation and broader forecasting system remain in development; I’ll describe components as complete when they are implemented and documented.
-
