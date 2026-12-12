@@ -3,81 +3,140 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Amit Rangane’s six live case studies in operations analytics, project controls, and data science.">
-<title>Portfolio demos | Amit Rangane</title>
+<meta name="description" content="Amit Rangane’s evidence-led portfolio in operations analytics, project controls, and data science. Explore six live projects and the code behind them.">
+<title>Amit Rangane | Operations Analytics & Project Controls</title>
 <style>
-:root{color-scheme:light;--ink:#30231e;--muted:#604a3f;--cream:#f8efe3;--line:#dcccbc;--copper:#84432e;--paper:#fffaf4}
-*{box-sizing:border-box}body{margin:0;background:#fdf8f3;color:var(--ink);font:16px/1.55 system-ui,Arial,sans-serif}
-.wrap{width:min(100% - 32px,1000px);margin:auto}nav{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;padding:19px 0}
-a{color:var(--copper);text-underline-offset:3px}a:focus-visible{outline:2px solid var(--copper);outline-offset:4px}nav a{font-size:.875rem;font-weight:650}
-.hero{isolation:isolate;position:relative;overflow:hidden;padding:clamp(23px,5vw,52px);background:var(--cream);border-left:7px solid #402820;border-radius:20px}
-.hero>svg{position:absolute;z-index:-1;right:0;top:0;width:43%;height:100%;opacity:.8}
-.eyebrow{display:block;color:var(--copper);font-size:.73rem;font-weight:750;letter-spacing:.13em;text-transform:uppercase}
-h1{font-size:clamp(2rem,6.8vw,4.2rem);line-height:1.02;letter-spacing:-.06em;margin:.22em 0;max-width:12ch}
-p{margin:.5em 0 0;color:var(--muted)}.hero p{max-width:42ch}
-.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px;margin:19px 0}
-article{display:flex;flex-direction:column;align-items:flex-start;border:1px solid var(--line);border-radius:16px;background:var(--paper);padding:clamp(17px,3vw,26px)}
-h2{font-size:clamp(1.24rem,4vw,1.52rem);line-height:1.15;letter-spacing:-.025em;margin:.55em 0 0}
-article p{margin-bottom:18px}.button{margin-top:auto;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;background:#402820;color:white;font-weight:650;text-decoration:none;border-radius:9px;min-height:44px}
-.button:hover{background:#713c2c}footer{padding:1px 0 32px;color:var(--muted);font-size:.89rem}
-@media(max-width:540px){.hero>svg{opacity:.23;width:57%}}
+@font-face{font-family:Space;src:url(portfolio-assets/space.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:DM;src:url(portfolio-assets/dm.woff2) format("woff2");font-weight:400 800;font-display:swap}
+:root{color-scheme:light;--bg:#f4f3ed;--paper:#fdfcf8;--ink:#172622;--muted:#4b5a53;--line:#c8cec0;--accent:#0d654b;--green:#def198;--solid:#173f34;--focus:#116949;--inverse:#f5f8ee;--terminal:#142620;--mono:ui-monospace,Consolas,monospace}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){color-scheme:dark;--bg:#171e1b;--paper:#1f2924;--ink:#f3f5e9;--muted:#bccbbd;--line:#45564a;--accent:#bfe888;--solid:#d7ee9a;--focus:#ddf48d}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#171e1b;--paper:#1f2924;--ink:#f3f5e9;--muted:#bccbbd;--line:#45564a;--accent:#bfe888;--solid:#d7ee9a;--focus:#ddf48d}
+*{box-sizing:border-box}html{scroll-padding-top:18px}body{margin:0;color:var(--ink);background:var(--bg);font:500 1rem/1.58 DM,system-ui,sans-serif}
+::selection{background:var(--green);color:#142620}a{color:inherit;text-underline-offset:.24em}button{font:inherit}img{display:block;width:100%;height:auto}p,figure{margin:0}.out-icon{display:inline-block;width:.85em;height:.85em;vertical-align:-.02em;flex:none}h1,h2,h3{font-family:Space,system-ui,sans-serif;line-height:1.04;letter-spacing:-.039em;margin:0;text-wrap:balance}h1{font-size:clamp(2.85rem,5.75vw,5.65rem);max-width:12ch}h2{font-size:clamp(2.25rem,4.7vw,4.65rem);max-width:17ch}h3{font-size:clamp(1.35rem,2.1vw,2rem)}a:focus-visible,button:focus-visible,[tabindex]:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:4px}button:hover,a:hover{color:var(--accent)}
+.wrap{width:min(100% - clamp(40px,8vw,132px),1280px);margin-inline:auto}.skip{position:absolute;left:1rem;top:-8rem;z-index:10;background:var(--paper);padding:10px}.skip:focus{top:1rem}.mast{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:74px;border-bottom:1px solid var(--line);padding:10px 0}.identity{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;white-space:nowrap}.mark{width:31px;height:31px;display:grid;place-items:center;background:var(--green);color:#17372c;border-radius:4px}.mark svg{width:20px;height:20px}.mast nav,.actions,.links{display:flex;flex-wrap:wrap;align-items:center;gap:clamp(10px,2vw,24px)}.mast nav a{font-size:.875rem;text-decoration:none;font-weight:700;display:inline-flex;align-items:center;min-height:44px}.theme{cursor:pointer;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:100px;padding:0 12px;min-height:44px;font-size:.81rem;font-weight:750}.theme[hidden]{display:none}
+.hero{padding-block:clamp(38px,6.8vw,96px) clamp(34px,5vw,66px);display:grid;grid-template-columns:1fr minmax(0,1.02fr);gap:clamp(18px,4vw,70px);align-items:center}.hero h1 span{display:block;color:var(--accent)}.intro{margin-top:24px;font-size:clamp(1rem,1.25vw,1.18rem);max-width:43ch;color:var(--muted)}.actions{margin-top:26px;gap:10px}.action{font-weight:800;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:13px;border:1px solid var(--line);min-height:47px;padding:.64rem 1rem;border-radius:5px}.action.primary{background:var(--green);border-color:#b9d26a;color:#142620}.action.primary:hover{background:#ceeb72;color:#142620}.action.secondary:hover{border-color:var(--accent)}.location{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:24px;font-size:.82rem;color:var(--muted)}.dot{width:6px;height:6px;border-radius:50%;background:var(--accent);display:inline-block}
+.hero-art{position:relative;min-width:0}.hero-art::before{content:"";position:absolute;inset:1% 0 12%;background-image:linear-gradient(to right,var(--line) 1px,transparent 1px),linear-gradient(to bottom,var(--line) 1px,transparent 1px);background-size:27px 27px;opacity:.63;mask-image:radial-gradient(ellipse,#000 20%,transparent 78%);pointer-events:none}.plates{position:relative;aspect-ratio:1.13}.plate{position:absolute;display:block;background:#f7f8f3;border:1px solid #87988b;border-radius:8px;overflow:hidden;text-decoration:none;box-shadow:0 17px 34px #14282030;transition:transform .26s cubic-bezier(.16,1,.3,1);color:#15271f}.plate:hover,.plate:focus-visible{z-index:5;transform:translateY(-5px);color:#15271f}.plate-head{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:7px 10px;background:#193a30;color:#f4f7ed;font-size:clamp(.65rem,1vw,.77rem);font-weight:700}.plate-head span:first-child{white-space:nowrap}.plate img{object-fit:cover;object-position:top;width:100%}.plate.inventory{width:76%;left:0;top:3%;z-index:3;transform:rotate(-3deg)}.plate.inventory:hover,.plate.inventory:focus-visible{transform:rotate(-1deg) translateY(-5px);z-index:5}.plate.inventory img{aspect-ratio:1.95}.plate.controls{width:71%;right:0;top:36%;z-index:4;transform:rotate(3deg)}.plate.controls:hover,.plate.controls:focus-visible{transform:rotate(1deg) translateY(-5px);z-index:5}.plate.controls img{aspect-ratio:2.08}.plate.forecast{width:64%;left:4%;bottom:0;z-index:2;transform:rotate(-3deg)}.plate.forecast:hover,.plate.forecast:focus-visible{transform:rotate(-1deg) translateY(-5px);z-index:5}.plate.forecast img{aspect-ratio:2.35}.hero-art figcaption{color:var(--muted);font-size:.76rem;text-align:right;margin-top:13px}
+.proof{border-block:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr)}.proof div{padding:16px clamp(8px,2.4vw,26px);display:flex;align-items:baseline;gap:9px}.proof div:first-child{padding-left:0}.proof div+div{border-left:1px solid var(--line)}.proof b{font:700 clamp(1.15rem,2.1vw,1.8rem)/1.2 Space,sans-serif;white-space:nowrap;color:var(--accent);font-variant-numeric:tabular-nums}.proof span{font-size:.82rem;color:var(--muted)}
+section{padding-block:clamp(54px,8.5vw,114px)}.section-head{display:flex;align-items:end;justify-content:space-between;gap:25px;margin-bottom:clamp(22px,4.5vw,55px)}.section-head p{max-width:36ch;color:var(--muted)}
+.trace{list-style:none;padding:0;margin:0 0 clamp(40px,6vw,80px);display:grid;grid-template-columns:repeat(3,1fr);background:var(--paper);border:1px solid var(--line);border-radius:7px}.trace li{padding:clamp(12px,2vw,24px);position:relative}.trace li+li{border-left:1px solid var(--line)}.trace li+li::before{content:"→";position:absolute;top:16px;left:-12px;background:var(--paper);width:23px;text-align:center;color:var(--accent);font-weight:800}.trace a{display:inline-flex;align-items:center;min-height:36px;font-weight:800}.trace span{display:block;font-size:.87rem;color:var(--muted)}
+.feature{display:grid;grid-template-columns:1fr 1.28fr;gap:clamp(18px,5.3vw,75px);align-items:center}.feature+.feature{margin-top:clamp(34px,6vw,84px)}.feature.reverse{grid-template-columns:1.28fr 1fr}.feature.reverse .description{order:2}.feature h3{margin-top:8px;font-size:clamp(1.9rem,3.8vw,3.52rem)}.tag{font-size:.78rem;color:var(--accent);font-weight:800}.feature p{margin:14px 0;color:var(--muted);max-width:47ch}.shot{display:block;border:1px solid var(--line);background:var(--paper);border-radius:7px;overflow:hidden;text-decoration:none}.shot img{width:100%;aspect-ratio:1.75;object-fit:cover;object-position:top}.shot span{display:flex;justify-content:space-between;gap:12px;padding:10px 14px;font-size:.8rem;border-top:1px solid var(--line);font-weight:700}.links{gap:7px 18px;font-size:.88rem;font-weight:800}.links a{min-height:44px;display:inline-flex;align-items:center}
+.engineering{background:#152720;color:#f2f6ec;--focus:#def198;--accent:#e0f48c}.engineering .section-head p,.engineering .code-panel p{color:#c1d0c3}.workbench{display:grid;grid-template-columns:minmax(200px,.8fr) minmax(0,2fr);border:1px solid #52695a;border-radius:7px;overflow:hidden;background:#1a3027}.engine-nav{border-right:1px solid #52695a;display:none}.js .engine-nav{display:block}.engine-nav button{background:transparent;color:#e3ebe2;text-align:left;width:100%;padding:14px 16px;min-height:54px;border:0;border-bottom:1px solid #52695a;cursor:pointer;font-weight:750}.engine-nav button[aria-selected=true]{background:#e0f48c;color:#172d22}.engine-nav button:focus-visible{outline-offset:-4px;outline-color:#a1daa4}.engine-nav small{display:block;font:600 .71rem/1.4 var(--mono);opacity:.88}.code-panel{min-width:0}.code-panel+.code-panel{border-top:1px solid #52695a}.js .code-panel+.code-panel{border-top:0}.code-top{padding:16px 21px;border-bottom:1px solid #52695a;display:flex;justify-content:space-between;gap:14px;align-items:center;font-size:.84rem;flex-wrap:wrap}.code-top code{color:#ddf58c;font:inherit;font-family:var(--mono)}.code-top a{color:#f3f7ef;font-weight:700}.code-body{padding:20px 21px;min-height:248px;background:#11201a}.code-body pre{margin:0;overflow:auto;tab-size:4;scrollbar-color:#97ab99 #11201a;font:400 clamp(.73rem,1.1vw,.88rem)/1.58 var(--mono);color:#e8f4e3}.code-body code{font:inherit}.code-panel p{padding:14px 21px 19px;font-size:.91rem}.kw{color:#a1e4ff}.str{color:#e0f48c}.num{color:#ffcca0}
+.projects{border-bottom:1px solid var(--line)}.catalog{border-top:1px solid var(--line)}.project{display:grid;grid-template-columns:minmax(95px,.55fr) minmax(0,1.45fr) minmax(0,1fr) auto;gap:clamp(8px,2vw,27px);align-items:center;padding:19px 0;border-bottom:1px solid var(--line)}.project:last-child{border-bottom:0}.project .stack{font-size:.77rem;color:var(--accent);font-weight:800}.project h3{font-size:clamp(1.16rem,2vw,1.62rem)}.project p{font-size:.87rem;color:var(--muted)}.project .links{white-space:nowrap}
+.about{display:grid;grid-template-columns:.85fr 1fr;gap:26px}.about p+p{margin-top:14px}.about p{max-width:61ch;color:var(--muted)}.about strong{color:var(--ink)}footer{border-top:1px solid var(--line);padding:23px 0 36px;color:var(--muted);font-size:.82rem;display:flex;gap:20px;justify-content:space-between;align-items:start}footer p{max-width:70ch}footer a{white-space:nowrap}
+@media(min-width:781px){html:not(.js) .code-panels{grid-column:1/-1}}
+@media(max-width:980px){.proof div{flex-wrap:wrap;gap:2px 9px}.project{grid-template-columns:minmax(90px,.55fr) minmax(0,1.45fr) auto}.project p{grid-column:2;grid-row:2}.project .links{grid-column:3;grid-row:1/3}}
+@media(max-width:780px){.hero{grid-template-columns:1fr;gap:18px}.hero h1{max-width:13ch;font-size:clamp(2.7rem,8vw,4.7rem)}.hero-art{max-width:580px;width:100%;margin-inline:auto}.plates{aspect-ratio:1.22}.workbench{grid-template-columns:1fr}.engine-nav{border:0}.js .engine-nav{display:flex}.engine-nav button{flex:1;min-width:0;font-size:.8rem;padding:8px;border-right:1px solid #52695a}.engine-nav button:last-child{border-right:0}.section-head{align-items:flex-start;flex-direction:column;gap:12px}}
+@media(max-width:565px){.plates{aspect-ratio:.96}.plate.controls .plate-head{justify-content:flex-end}.plate.forecast{display:flex;flex-direction:column-reverse}.mast{position:relative;flex-wrap:wrap;gap:0;min-height:0;padding-top:12px}.theme{position:absolute;top:10px;right:0}.mast nav{gap:14px}.mast nav a{font-size:.84rem}.mast .identity{padding-block:6px}.mast nav a:last-of-type{display:none}.wrap{width:calc(100% - 32px)}.hero-art figcaption{text-align:left}.proof div{padding:13px 8px;align-content:start;display:grid}.proof span{font-size:.72rem;line-height:1.36}.proof b{font-size:1.14rem}.trace{grid-template-columns:1fr}.trace li{padding:9px 13px}.trace li+li{border-left:0;border-top:1px solid var(--line)}.trace li+li::before{display:none}.feature,.feature.reverse,.about{grid-template-columns:1fr}.feature.reverse .description{order:0}.project{grid-template-columns:1fr;gap:4px;padding-block:15px}.project p,.project .links{grid-area:auto}.project .links a{min-height:38px}.code-body{min-height:0;padding:14px}.code-top,.code-panel p{padding-inline:14px}footer{flex-direction:column;gap:9px}}
+@media(max-width:350px){.actions .action{padding-inline:10px;font-size:.86rem;gap:7px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
 </style>
+<script>try{const t=localStorage.getItem('ar-portfolio-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}document.documentElement.classList.add('js');</script>
 </head>
 <body>
-<div class="wrap">
-<nav aria-label="Portfolio"><strong>Amit Rangane</strong><a href="https://github.com/rangane90">GitHub profile</a></nav>
-<main>
-<header class="hero">
-<svg aria-hidden="true" focusable="false" viewBox="0 0 400 230" preserveAspectRatio="xMidYMid slice">
-<defs><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#dccebf"/></pattern></defs>
-<path fill="url(#grid)" d="M0 0h400v230H0z"/>
-<path d="M49 172h58v-27h64v10h59v-50h58v14h54V59" fill="none" stroke="#984b32" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-<g fill="#984b32"><circle cx="107" cy="145" r="5"/><circle cx="230" cy="105" r="5"/><circle cx="342" cy="59" r="6"/></g>
-</svg>
-<span class="eyebrow">Portfolio / Berlin</span>
-<h1>From data to decisions.</h1>
-<p>Start with one late part: trace the shortage, inspect the backlog, and see how a project can recover its commissioning date. Then explore forecasting, staffing, and process improvement.</p>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap mast" id="top">
+<a class="identity" href="./"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19h18M5 15l4-5 4 2 6-7m0 0v5m0-5h-5"/></svg></span>Amit Rangane</a>
+<nav aria-label="Portfolio"><a href="#cases">Case studies</a><a href="#code">Code</a><a href="#all">All projects</a><a href="https://github.com/rangane90">GitHub <svg class="out-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 12 4M6 4h6v6"/></svg></a><button type="button" class="theme" id="theme" hidden>Dark mode</button></nav>
 </header>
-<section class="cases" aria-label="Live case studies">
-<article>
-<span class="eyebrow">01 / Inventory</span>
-<h2>Inventory Shortage Risk</h2>
-<p>Filter by site or part and trace a two-piece shortfall to the incoming order that can cover it.</p>
-<a class="button" href="inventory/">Open Shortage Desk <span aria-hidden="true">→</span></a>
+<main id="main">
+<div class="wrap">
+<header class="hero">
+<div>
+<h1>See the shortage. <span>Protect the schedule.</span></h1>
+<p class="intro">I’m Amit, a data and reporting analyst in Berlin. I use Power BI, SQL, and Python to turn operational data into decisions about stock, schedules, cost, and capacity.</p>
+<div class="actions"><a class="action primary" href="#cases">See the work <span aria-hidden="true">↓</span></a><a class="action secondary" href="https://github.com/rangane90">GitHub profile <span aria-hidden="true"><svg class="out-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 12 4M6 4h6v6"/></svg></span></a></div>
+<p class="location"><span class="dot" aria-hidden="true"></span>Service Data &amp; Reporting at GE Vernova <span aria-hidden="true">/</span> MSc Data Science</p>
+</div>
+<figure class="hero-art">
+<div class="plates">
+<a href="inventory/" class="plate inventory"><span class="plate-head"><span>Inventory · Shortage Desk</span><span aria-hidden="true"><svg class="out-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 12 4M6 4h6v6"/></svg></span></span><img src="portfolio-assets/inventory.webp" width="1120" height="808" alt="Shortage Desk browser dashboard"></a>
+<a href="project-controls/" class="plate controls"><span class="plate-head"><span>Project Controls · Recovery</span><span aria-hidden="true"><svg class="out-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 12 4M6 4h6v6"/></svg></span></span><img src="portfolio-assets/controls.webp" width="1120" height="788" alt="Project controls dashboard comparing baseline, forecast, and recovery"></a>
+<a href="forecasting/" class="plate forecast"><span class="plate-head"><span>Forecasting · 2025 backtest</span><span aria-hidden="true"><svg class="out-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 12 4M6 4h6v6"/></svg></span></span><img src="portfolio-assets/forecast.webp" width="1120" height="743" alt="Historical German grid load and forecast traces"></a>
+</div>
+<figcaption>Actual project outputs. Select a preview to open its demo.</figcaption>
+</figure>
+</header>
+<div class="proof" aria-label="Portfolio evidence">
+<div><b>6</b><span>live demos with source</span></div>
+<div><b>3 workdays</b><span>recovered in a simulated schedule</span></div>
+<div><b>37.8% lower</b><span>forecast error (MAE) vs. baseline on 2025 holdout</span></div>
+</div>
+<section id="cases" aria-labelledby="case-title">
+<div class="section-head"><h2 id="case-title">One late part. Three decisions.</h2><p>Follow purchase order PO-017 through a fictional manufacturing case. The pipeline, inventory report, and schedule each answer a different question about the same delay.</p></div>
+<ol class="trace">
+<li><a href="backlog/">Detect the slip <svg class="out-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 12 4M6 4h6v6"/></svg></a><span>PO-017 moves from Jan 8 to Jan 22.</span></li>
+<li><a href="inventory/">Find the shortage <svg class="out-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 12 4M6 4h6v6"/></svg></a><span>12 units needed on Jan 8; only 10 available.</span></li>
+<li><a href="project-controls/">Recover the schedule <svg class="out-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 12 4M6 4h6v6"/></svg></a><span>Resequence work to recover three workdays.</span></li>
+</ol>
+<article class="feature">
+<div class="description"><span class="tag">Inventory · Power BI + Python</span><h3>Will the parts arrive in time?</h3><p>Trace two missing couplings to the PO that can cover them. The report separates a shortage on the need date from a receipt that catches up later. The companion Power BI project was opened and refreshed in Power BI Desktop for Windows.</p><div class="links"><a href="inventory/">Open Shortage Desk <svg class="out-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 12 4M6 4h6v6"/></svg></a><a href="https://github.com/rangane90/inventory-shortage-risk">Repository <svg class="out-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 12 4M6 4h6v6"/></svg></a></div></div>
+<a class="shot" href="inventory/"><img src="portfolio-assets/inventory.webp" width="1120" height="808" loading="lazy" alt="Shortage Desk showing at-risk work orders, quantity short at need date, and PO coverage"><span>Shortage Desk · Browser dashboard <span aria-hidden="true"><svg class="out-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 12 4M6 4h6v6"/></svg></span></span></a>
 </article>
-<article>
-<span class="eyebrow">02 / Project controls</span>
-<h2>Industrial Project Controls</h2>
-<p>Compare the approved schedule, current forecast, earned value, and two ways to recover three workdays.</p>
-<a class="button" href="project-controls/">Open project controls <span aria-hidden="true">→</span></a>
-</article>
-<article>
-<span class="eyebrow">03 / Data engineering</span>
-<h2>Order Backlog Data Pipeline</h2>
-<p>Trace PO-017 through weekly snapshots, then filter the exception queue without treating missing lines as cancellations.</p>
-<a class="button" href="backlog/">Explore the backlog <span aria-hidden="true">→</span></a>
-</article>
-<article>
-<span class="eyebrow">04 / Machine learning</span>
-<h2>Demand Forecasting &amp; Monitoring</h2>
-<p>Compare forecast error by hour and see how the monitor separates data-feed issues from model degradation.</p>
-<a class="button" href="forecasting/">Explore forecasting <span aria-hidden="true">→</span></a>
-</article>
-<article>
-<span class="eyebrow">05 / Workforce planning</span>
-<h2>Warehouse Workforce Planning</h2>
-<p>Switch staffing and demand scenarios to see what carries over, where overtime helps, and what it costs.</p>
-<a class="button" href="workforce/">Explore staffing scenarios <span aria-hidden="true">→</span></a>
-</article>
-<article>
-<span class="eyebrow">06 / Process improvement</span>
-<h2>Lean Six Sigma: Pick-to-Pack</h2>
-<p>Compare the observed fictional baseline with a simulated intervention, then inspect delays by shift.</p>
-<a class="button" href="lean/">Explore the DMAIC case <span aria-hidden="true">→</span></a>
+<article class="feature reverse">
+<div class="description"><span class="tag">Schedule &amp; cost controls · Python</span><h3>Can we still commission on time?</h3><p>Compare a €1,800 resequence with a €4,500 expedite. In this simulation, both recover three workdays. The critical-path model shows why the cheaper option still respects installation dependencies.</p><div class="links"><a href="project-controls/">Compare recovery options <svg class="out-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 12 4M6 4h6v6"/></svg></a><a href="https://github.com/rangane90/industrial-project-controls">Repository <svg class="out-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 12 4M6 4h6v6"/></svg></a></div></div>
+<a class="shot" href="project-controls/"><img src="portfolio-assets/controls.webp" width="1120" height="788" loading="lazy" alt="Project controls dashboard with commissioning date, cost variance, and modeled recovery scenarios"><span>Project controls · Schedule and cost dashboard <span aria-hidden="true"><svg class="out-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 12 4M6 4h6v6"/></svg></span></span></a>
 </article>
 </section>
-</main>
-<footer>The operations scenarios use fictional Rheinwerk Industrial data. The forecasting backtest uses attributed public German electricity data. No employer data is used.</footer>
 </div>
+<section id="code" class="engineering" aria-labelledby="code-title">
+<div class="wrap">
+<div class="section-head"><h2 id="code-title">Under the hood.</h2><p>Three excerpts from the repositories. Each shows a rule that matters when someone acts on the result.</p></div>
+<div class="workbench">
+<div class="engine-nav" role="tablist" aria-label="Code excerpts"><button role="tab" type="button" id="tab-sql" aria-controls="panel-sql" aria-selected="true" tabindex="0">Snapshot reconciliation<small>DuckDB SQL</small></button>
+<button role="tab" type="button" id="tab-python" aria-controls="panel-python" aria-selected="false" tabindex="-1">Critical-path scheduling<small>Python</small></button>
+<button role="tab" type="button" id="tab-dax" aria-controls="panel-dax" aria-selected="false" tabindex="-1">Shortage decisions<small>Power BI DAX</small></button></div>
+<div class="code-panels"><div class="code-panel" role="tabpanel" tabindex="0" aria-labelledby="tab-sql" id="panel-sql"><div class="code-top"><code>sql/changes.sql:22–31</code><a href="https://github.com/rangane90/order-backlog-pipeline/blob/c7eb48d06f33f4063dc4490a7a4d63378944fb72/sql/changes.sql#L22-L31">View source <svg class="out-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 12 4M6 4h6v6"/></svg></a></div><div class="code-body"><pre tabindex="0" aria-label="DuckDB SQL excerpt"><code><span class="kw">CASE</span>
+  <span class="kw">WHEN</span> dq.order_id <span class="kw">IS</span> <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">THEN</span> <span class="str">'UNKNOWN'</span>
+  <span class="kw">WHEN</span> current_status <span class="kw">IS</span> <span class="kw">NULL</span> <span class="kw">THEN</span> <span class="str">'UNOBSERVED'</span>
+  <span class="kw">WHEN</span> current_status <span class="kw">IN</span> (<span class="str">'FULFILLED'</span>,<span class="str">'CANCELLED'</span>) <span class="kw">THEN</span> current_status
+  <span class="kw">WHEN</span> previous_status <span class="kw">IS</span> <span class="kw">NULL</span> <span class="kw">THEN</span> <span class="str">'NEW'</span>
+  <span class="kw">WHEN</span> reopened <span class="kw">THEN</span> <span class="str">'REOPENED'</span>
+  <span class="kw">WHEN</span> delta_days <span class="kw">IS</span> <span class="kw">NULL</span> <span class="kw">THEN</span> <span class="str">'UNKNOWN'</span>
+  <span class="kw">WHEN</span> delta_days &gt; <span class="num">0</span> <span class="kw">THEN</span> <span class="str">'DELAYED'</span>
+  <span class="kw">WHEN</span> delta_days &lt; <span class="num">0</span> <span class="kw">THEN</span> <span class="str">'ACCELERATED'</span>
+  <span class="kw">ELSE</span> <span class="str">'UNCHANGED'</span> <span class="kw">END</span> <span class="kw">AS</span> transition</code></pre></div><p>A line missing from this week’s snapshot stays <strong>unobserved</strong>. Only an explicit cancellation counts as cancelled. That prevents a reporting gap from rewriting the order book.</p></div>
+<div class="code-panel" role="tabpanel" tabindex="0" aria-labelledby="tab-python" id="panel-python"><div class="code-top"><code>src/schedule.py:93–101</code><a href="https://github.com/rangane90/industrial-project-controls/blob/9f7e0d9db2472bff12265701c9aafc795047f71b/src/schedule.py#L93-L101">View source <svg class="out-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 12 4M6 4h6v6"/></svg></a></div><div class="code-body"><pre tabindex="0" aria-label="Python excerpt"><code>    timing = {}
+    project_finish = known[finish_id][<span class="num">1</span>]
+    <span class="kw">for</span> a <span class="kw">in</span> reversed(order):
+        <span class="kw">if</span> a <span class="kw">in</span> status:
+            timing[a] = Timing(*known[a], <span class="kw">None</span>, <span class="kw">None</span>)
+            <span class="kw">continue</span>
+        late_finish = min((timing[b].late_start <span class="kw">for</span> b <span class="kw">in</span> succ[a]), default=project_finish)
+        timing[a] = Timing(*known[a], late_finish - activities[a].duration, late_finish)
+    <span class="kw">return</span> {a: timing[a] <span class="kw">for</span> a <span class="kw">in</span> order}</code></pre></div><p>The backward pass walks the dependency network from commissioning to calculate float. Actual dates stay fixed; recovery options must work around them.</p></div>
+<div class="code-panel" role="tabpanel" tabindex="0" aria-labelledby="tab-dax" id="panel-dax"><div class="code-top"><code>power-bi/measures.dax:23–26</code><a href="https://github.com/rangane90/inventory-shortage-risk/blob/bf4033fdf0c798d1464467ce5f84d86f16dc83ab/power-bi/measures.dax#L23-L26">View source <svg class="out-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 12 4M6 4h6v6"/></svg></a></div><div class="code-body"><pre tabindex="0" aria-label="Power BI DAX excerpt"><code>Planner action =
+<span class="kw">IF</span>([Demand lines] = <span class="num">1</span>,
+    <span class="kw">SWITCH</span>(<span class="kw">TRUE</span>(), [Unresolved units] &gt; <span class="num">0</span>, <span class="str">&quot;Replan&quot;</span>, [Short units at need date] &gt; <span class="num">0</span>, <span class="str">&quot;Expedite&quot;</span>, <span class="str">&quot;Monitor&quot;</span>)
+)</code></pre></div><p>The measure gives advice only for a single demand line. Replan for unresolved units; review expediting when a receipt can cover the shortage, but not by the need date.</p></div></div>
+</div>
+</div>
+</section>
+<section class="wrap projects" id="all" aria-labelledby="all-title">
+<div class="section-head"><h2 id="all-title">Explore all six projects.</h2><p>Open any demo without signing in. The repositories include assumptions, source, and instructions to reproduce the results.</p></div>
+<div class="catalog"><article class="project"><span class="stack">Power BI · Python</span><h3>Inventory Shortage Risk</h3><p>Distinguish a need-date shortfall from a late receipt that recovers it.</p><div class="links"><a href="inventory/" aria-label="Open Inventory Shortage Risk demo">Demo <span aria-hidden="true">&nbsp;<svg class="out-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 12 4M6 4h6v6"/></svg></span></a><a href="https://github.com/rangane90/inventory-shortage-risk" aria-label="Inventory Shortage Risk source code">Code <span aria-hidden="true">&nbsp;<svg class="out-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 12 4M6 4h6v6"/></svg></span></a></div></article>
+<article class="project"><span class="stack">Python · CPM / EVM</span><h3>Industrial Project Controls</h3><p>Compare baseline, earned value, and schedule recovery options.</p><div class="links"><a href="project-controls/" aria-label="Open Industrial Project Controls demo">Demo <span aria-hidden="true">&nbsp;<svg class="out-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 12 4M6 4h6v6"/></svg></span></a><a href="https://github.com/rangane90/industrial-project-controls" aria-label="Industrial Project Controls source code">Code <span aria-hidden="true">&nbsp;<svg class="out-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 12 4M6 4h6v6"/></svg></span></a></div></article>
+<article class="project"><span class="stack">DuckDB · SQL</span><h3>Order Backlog Data Pipeline</h3><p>Reconcile weekly snapshots and triage delivery changes.</p><div class="links"><a href="backlog/" aria-label="Open Order Backlog Data Pipeline demo">Demo <span aria-hidden="true">&nbsp;<svg class="out-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 12 4M6 4h6v6"/></svg></span></a><a href="https://github.com/rangane90/order-backlog-pipeline" aria-label="Order Backlog Data Pipeline source code">Code <span aria-hidden="true">&nbsp;<svg class="out-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 12 4M6 4h6v6"/></svg></span></a></div></article>
+<article class="project"><span class="stack">Python · ML</span><h3>Demand Forecasting &amp; Monitoring</h3><p>Backtest German grid load and distinguish data-feed faults from model error.</p><div class="links"><a href="forecasting/" aria-label="Open Demand Forecasting &amp; Monitoring demo">Demo <span aria-hidden="true">&nbsp;<svg class="out-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 12 4M6 4h6v6"/></svg></span></a><a href="https://github.com/rangane90/demand-forecasting-monitoring" aria-label="Demand Forecasting &amp; Monitoring source code">Code <span aria-hidden="true">&nbsp;<svg class="out-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 12 4M6 4h6v6"/></svg></span></a></div></article>
+<article class="project"><span class="stack">Python · Simulation</span><h3>Warehouse Workforce Planning</h3><p>Test staffing, overtime, and backlog under demand and absence scenarios.</p><div class="links"><a href="workforce/" aria-label="Open Warehouse Workforce Planning demo">Demo <span aria-hidden="true">&nbsp;<svg class="out-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 12 4M6 4h6v6"/></svg></span></a><a href="https://github.com/rangane90/warehouse-workforce-planning" aria-label="Warehouse Workforce Planning source code">Code <span aria-hidden="true">&nbsp;<svg class="out-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 12 4M6 4h6v6"/></svg></span></a></div></article>
+<article class="project"><span class="stack">DMAIC · Python</span><h3>Lean Six Sigma: Pick-to-Pack</h3><p>Find what drives late handoffs and evaluate a simulated pilot.</p><div class="links"><a href="lean/" aria-label="Open Lean Six Sigma: Pick-to-Pack demo">Demo <span aria-hidden="true">&nbsp;<svg class="out-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 12 4M6 4h6v6"/></svg></span></a><a href="https://github.com/rangane90/lean-six-sigma-pick-to-pack" aria-label="Lean Six Sigma: Pick-to-Pack source code">Code <span aria-hidden="true">&nbsp;<svg class="out-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 12 4M6 4h6v6"/></svg></span></a></div></article></div>
+</section>
+<section class="wrap about" id="about" aria-labelledby="about-title">
+<h2 id="about-title">About Amit.</h2>
+<div><p>I work in <strong>Service Data &amp; Reporting at GE Vernova</strong> and am pursuing an MSc in Data Science in Berlin. My focus is the point where operational reporting meets a decision: which shortage to act on, which schedule to trust, and which change to test next.</p><p><strong>AIGPE Certified Six Sigma Green Belt.</strong></p><div class="links"><a href="https://www.linkedin.com/in/amit-rangane/">LinkedIn <svg class="out-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 12 4M6 4h6v6"/></svg></a><a href="https://github.com/rangane90">GitHub <svg class="out-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 12 4M6 4h6v6"/></svg></a></div></div>
+</section>
+</main>
+<footer class="wrap"><p>The operations cases use fictional Rheinwerk Industrial data. Forecasting uses public German grid load from <a href="https://www.smard.de/en/downloadcenter/download-market-data/">Bundesnetzagentur / SMARD</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). No employer data is published.</p><a href="#top">Back to top ↑</a></footer>
+<script>
+const themeButton=document.getElementById('theme'), root=document.documentElement, dark=matchMedia('(prefers-color-scheme: dark)');
+function isDark(){return root.dataset.theme ? root.dataset.theme==='dark' : dark.matches}
+function renderTheme(){themeButton.textContent=isDark()?'Light mode':'Dark mode';}
+themeButton.addEventListener('click',()=>{root.dataset.theme=isDark()?'light':'dark';try{localStorage.setItem('ar-portfolio-theme',root.dataset.theme)}catch(e){}renderTheme()});
+dark.addEventListener('change',renderTheme);renderTheme();themeButton.hidden=false;
+const tabs=[...document.querySelectorAll('[role=tab]')], stack=document.querySelector('.engine-nav');
+function choose(index,focus){tabs.forEach((tab,i)=>{const active=i===index;tab.setAttribute('aria-selected',active);tab.tabIndex=active?0:-1;document.getElementById(tab.getAttribute('aria-controls')).hidden=!active;});if(focus)tabs[index].focus()}
+tabs.forEach((tab,i)=>tab.addEventListener('click',()=>choose(i,false)));
+stack.addEventListener('keydown',e=>{const index=tabs.indexOf(e.target);if(index<0)return;const next={ArrowDown:(index+1)%tabs.length,ArrowRight:(index+1)%tabs.length,ArrowUp:(index+tabs.length-1)%tabs.length,ArrowLeft:(index+tabs.length-1)%tabs.length,Home:0,End:tabs.length-1}[e.key];if(next===undefined)return;e.preventDefault();choose(next,true)});
+choose(0,false);
+</script>
 </body>
 </html>
