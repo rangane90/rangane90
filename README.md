@@ -1,6 +1,6 @@
 # Amit Vasant Rangane
 
-**[Live portfolio ↗](https://rangane90.github.io/rangane90/)** · [LinkedIn ↗](https://www.linkedin.com/in/amit-rangane/) · Berlin, Germany
+**[Live portfolio](https://rangane90.github.io/rangane90/)** · [LinkedIn](https://www.linkedin.com/in/amit-rangane/) · Berlin, Germany
 
 **Operations Analytics & Project Controls** · Power BI, SQL & Python
 
