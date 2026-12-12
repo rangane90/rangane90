@@ -54,7 +54,7 @@ def generate():
             "site_row_counts": dict(Counter(row[3] for row in rows)),
             "sha256": sha256(src.read_bytes()).hexdigest(),
         }
-        src.with_suffix(".json").write_text(json.dumps(meta, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        src.with_suffix(".json").write_text(json.dumps(meta, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":

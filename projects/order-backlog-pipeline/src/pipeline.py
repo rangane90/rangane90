@@ -200,7 +200,7 @@ def run(fixtures: Path, prior: date, current: date, out: Path):
                 "invalid_key_rows": con.execute("SELECT count(*) FROM qa_quarantine WHERE order_id='' OR line_id=''").fetchone()[0],
                 "delayed_lines": statuses.get("DELAYED", 0), "overdue_open_qty_excluding_unknown": overdue,
             }
-            (temp / "qa_report.json").write_text(json.dumps(reporting, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+            (temp / "qa_report.json").write_text(json.dumps(reporting, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
         for path in sorted(temp.iterdir()):
             path.replace(out / path.name)
     return reporting
