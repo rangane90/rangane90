@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Amit Rangane’s two live operations analytics and project controls case studies.">
+<title>Portfolio demos | Amit Rangane</title>
+<style>
+:root{color-scheme:light;--ink:#30231e;--muted:#604a3f;--cream:#f8efe3;--line:#dcccbc;--copper:#84432e;--paper:#fffaf4}
+*{box-sizing:border-box}body{margin:0;background:#fdf8f3;color:var(--ink);font:16px/1.55 system-ui,Arial,sans-serif}
+.wrap{width:min(100% - 32px,1000px);margin:auto}nav{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;padding:19px 0}
+a{color:var(--copper);text-underline-offset:3px}a:focus-visible{outline:2px solid var(--copper);outline-offset:4px}nav a{font-size:.875rem;font-weight:650}
+.hero{isolation:isolate;position:relative;overflow:hidden;padding:clamp(23px,5vw,52px);background:var(--cream);border-left:7px solid #402820;border-radius:20px}
+.hero>svg{position:absolute;z-index:-1;right:0;top:0;width:43%;height:100%;opacity:.8}
+.eyebrow{display:block;color:var(--copper);font-size:.73rem;font-weight:750;letter-spacing:.13em;text-transform:uppercase}
+h1{font-size:clamp(2rem,6.8vw,4.2rem);line-height:1.02;letter-spacing:-.06em;margin:.22em 0;max-width:12ch}
+p{margin:.5em 0 0;color:var(--muted)}.hero p{max-width:42ch}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px;margin:19px 0}
+article{display:flex;flex-direction:column;align-items:flex-start;border:1px solid var(--line);border-radius:16px;background:var(--paper);padding:clamp(17px,3vw,26px)}
+h2{font-size:clamp(1.24rem,4vw,1.52rem);line-height:1.15;letter-spacing:-.025em;margin:.55em 0 0}
+article p{margin-bottom:18px}.button{margin-top:auto;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;background:#402820;color:white;font-weight:650;text-decoration:none;border-radius:9px;min-height:44px}
+.button:hover{background:#713c2c}footer{padding:1px 0 32px;color:var(--muted);font-size:.89rem}
+@media(max-width:540px){.hero>svg{opacity:.23;width:57%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="Portfolio"><strong>Amit Rangane</strong><a href="https://github.com/rangane90">GitHub profile</a></nav>
+<main>
+<header class="hero">
+<svg aria-hidden="true" focusable="false" viewBox="0 0 400 230" preserveAspectRatio="xMidYMid slice">
+<defs><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#dccebf"/></pattern></defs>
+<path fill="url(#grid)" d="M0 0h400v230H0z"/>
+<path d="M49 172h58v-27h64v10h59v-50h58v14h54V59" fill="none" stroke="#984b32" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<g fill="#984b32"><circle cx="107" cy="145" r="5"/><circle cx="230" cy="105" r="5"/><circle cx="342" cy="59" r="6"/></g>
+</svg>
+<span class="eyebrow">Portfolio / Berlin</span>
+<h1>From data to decisions.</h1>
+<p>Two live case studies, one late part. Trace the shortage, then see how the project could recover its commissioning date.</p>
+</header>
+<section class="cases" aria-label="Live case studies">
+<article>
+<span class="eyebrow">01 / Inventory</span>
+<h2>Inventory Shortage Risk</h2>
+<p>Filter by site or part and trace a two-piece shortfall to the incoming order that can cover it.</p>
+<a class="button" href="inventory/">Open Shortage Desk <span aria-hidden="true">→</span></a>
+</article>
+<article>
+<span class="eyebrow">02 / Project controls</span>
+<h2>Industrial Project Controls</h2>
+<p>Compare the approved schedule, current forecast, earned value, and two ways to recover three workdays.</p>
+<a class="button" href="project-controls/">Open project controls <span aria-hidden="true">→</span></a>
+</article>
+</section>
+</main>
+<footer>Both demos use fictional Rheinwerk Industrial data. Figures are modeled, not employer results.</footer>
+</div>
+</body>
+</html>

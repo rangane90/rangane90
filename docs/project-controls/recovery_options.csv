@@ -1,0 +1,4 @@
+scenario_id,material_date,finish_date,days_vs_baseline,days_recovered,incremental_cost_eur,finish_if_po_one_day_later,meets_target,rationale
+current,2027-01-22,2027-02-11,3,0,0,2027-02-12,No,Accept confirmed date and hold work until the kit is complete
+expedite,2027-01-19,2027-02-08,0,3,4500,2027-02-09,Yes,Assume supplier confirms priority transport and two usable units by the earlier date
+resequence,2027-01-22,2027-02-08,0,3,1800,2027-02-08,Yes,Stage kit and install base frame first; retain material gate for final mechanical fit
