@@ -1,0 +1,4 @@
+scenario,target_reason,proposed_change,minutes_saved,setup_cost_eur
+conservative,Staging queue,Dedicated pack-ready staging lane,8,350
+proposed,Staging queue,Dedicated pack-ready staging lane,15,350
+optimistic,Staging queue,Dedicated pack-ready staging lane,22,350

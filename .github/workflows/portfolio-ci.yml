@@ -1,0 +1,63 @@
+name: Portfolio checks
+on:
+  push:
+    paths:
+      - "projects/**"
+      - ".github/workflows/portfolio-ci.yml"
+  pull_request:
+    paths:
+      - "projects/**"
+      - ".github/workflows/portfolio-ci.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  PYTHONUTF8: "1"
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        project:
+          - inventory-shortage-risk
+          - industrial-project-controls
+          - order-backlog-pipeline
+          - demand-forecasting-monitoring
+          - warehouse-workforce-planning
+          - lean-six-sigma-pick-to-pack
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: projects/${{ matrix.project }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install case dependencies
+        shell: bash
+        run: |
+          if [ -f constraints-py312.txt ]; then
+            python -m pip install -r requirements.txt -c constraints-py312.txt
+          elif [ -f requirements-dev.txt ]; then
+            python -m pip install -r requirements-dev.txt
+          else
+            python -m pip install -r requirements.txt
+          fi
+      - run: python -m pytest -q
+
+      - name: Run case entry point
+        shell: bash
+        env:
+          CASE: ${{ matrix.project }}
+        run: |
+          case "$CASE" in
+            inventory-shortage-risk) python -m src.inventory --as-of 2027-01-04 --out build/check ;;
+            industrial-project-controls) python -m src.controls --data data/fixtures --output build/check ;;
+            order-backlog-pipeline) python -m src.pipeline --out build/check ;;
+            demand-forecasting-monitoring) python -m src.forecast --out build/check ;;
+            warehouse-workforce-planning) python -m src.run --output build/check ;;
+            lean-six-sigma-pick-to-pack) python -m src.analyze --out build/check ;;
+            *) exit 1 ;;
+          esac

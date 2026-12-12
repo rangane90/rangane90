@@ -1,0 +1,33 @@
+{
+  "publisher": "Bundesnetzagentur | SMARD.de",
+  "source_url": "https://www.smard.de/en/downloadcenter/download-market-data/",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "selection": "Germany | electricity consumption | actual grid load | hourly | English CSV",
+  "local_coverage": "2021-01-01 00:00 inclusive to 2026-01-01 00:00 exclusive Europe/Berlin",
+  "snapshot_note": "Archived on 2026-12-05; exact original source download time was not recorded.",
+  "transform": "Retain the source start date and grid load columns in original row order; UTF-8 CSV compressed with gzip. No value imputation.",
+  "files": [
+    {
+      "source_file": "actual_2021-2022.csv",
+      "source_sha256": "cc75adc6dee3ff2bf75d0f5f30eeb032dca56a57e977e5b33699e8dda2a664fb",
+      "fixture": "actual_2021-2022.csv.gz",
+      "fixture_sha256": "0f626faa1d658117a8f52bd702433ff3140e93e6a9e8e2ce3e402970033633de",
+      "rows": 17520
+    },
+    {
+      "source_file": "actual_2023-2024.csv",
+      "source_sha256": "508e5a4531fda98e6148c036e2f8b9d14ce636097a1b65cd79197a53b52ee50a",
+      "fixture": "actual_2023-2024.csv.gz",
+      "fixture_sha256": "f6b3f4494ea756ef6c9d66d1d626a67e7215a3556cfec56cf6d33f828e48115b",
+      "rows": 17544
+    },
+    {
+      "source_file": "actual_2025.csv",
+      "source_sha256": "ea504b5a8d807ceb3d06be6accb58b171f2f75e1d90d087e582943b08830a2e8",
+      "fixture": "actual_2025.csv.gz",
+      "fixture_sha256": "208581114da5c35d50c2ac0542a3eb788bc64b07fe30f1ff1927698d242036fe",
+      "rows": 8760
+    }
+  ]
+}

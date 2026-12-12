@@ -1,0 +1,7 @@
+scenario,label,volume_multiplier,extra_absence,enable_overtime,target_site,target_date,target_shift,extra_headcount
+baseline,Baseline,1,0,0,,,,0
+peak,Peak +25%,1.25,0,0,,,,0
+absence,AM absence,1,1,0,SITE-A,2027-01-04,AM,0
+targeted_ot,Targeted overtime,1,0,1,SITE-A,2027-01-04,AM,0
+peak_ot,Peak with overtime,1.25,0,1,,,,0
+flex_am,Wednesday flex,1,0,0,SITE-A,2027-01-06,AM,1

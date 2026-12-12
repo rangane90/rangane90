@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="154" viewBox="0 0 1040 154" role="img" aria-labelledby="title description">
+  <title id="title">Amit Rangane: Operations Analytics and Project Controls</title>
+  <desc id="description">A warm cream banner with copper data points tracing a path through an industrial planning grid.</desc>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#dccebf" stroke-width="1"/></pattern>
+    <clipPath id="window"><rect width="1040" height="154" rx="18"/></clipPath>
+  </defs>
+  <g clip-path="url(#window)">
+    <path fill="#f8efe3" d="M0 0h1040v154H0z"/>
+    <path fill="url(#grid)" d="M660 0h380v154H660z"/>
+    <path fill="#402820" d="M0 0h12v154H0z"/>
+    <path d="M704 110h56V89h65v11h57V57h55V69h55V32" fill="none" stroke="#984b32" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <g fill="#984b32"><circle cx="760" cy="89" r="5"/><circle cx="882" cy="57" r="5"/><circle cx="992" cy="32" r="6"/></g>
+    <g font-family="system-ui,Arial,sans-serif">
+      <text x="44" y="46" font-size="16" letter-spacing="3.3" font-weight="700" fill="#84432e">PORTFOLIO / BERLIN</text>
+      <text x="42" y="103" font-size="44" font-weight="720" fill="#30231e">From data to decisions.</text>
+    </g>
+  </g>
+</svg>

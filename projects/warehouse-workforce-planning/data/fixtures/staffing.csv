@@ -1,0 +1,11 @@
+site,date,shift,scheduled_headcount,absent_headcount,productive_share,overtime_cap_hours,regular_eur_per_hour,overtime_eur_per_hour
+SITE-A,2027-01-04,AM,3,0,1.00,2,24,36
+SITE-A,2027-01-04,PM,3,0,1.00,2,24,36
+SITE-A,2027-01-05,AM,3,0,1.00,2,24,36
+SITE-A,2027-01-05,PM,3,0,1.00,2,24,36
+SITE-A,2027-01-06,AM,3,0,1.00,2,24,36
+SITE-A,2027-01-06,PM,3,0,1.00,2,24,36
+SITE-A,2027-01-07,AM,3,0,1.00,2,24,36
+SITE-A,2027-01-07,PM,3,0,1.00,2,24,36
+SITE-A,2027-01-08,AM,3,0,1.00,2,24,36
+SITE-A,2027-01-08,PM,3,0,1.00,2,24,36

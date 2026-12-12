@@ -1,0 +1,17 @@
+{
+  "manufacturer": "Rheinwerk Industrial",
+  "facility": "SITE-A",
+  "part_id": "PART-017",
+  "po_id": "PO-017",
+  "po_line_id": "1",
+  "required_quantity": 12,
+  "on_hand_quantity": 10,
+  "remaining_po_quantity": 3,
+  "baseline_material_date": "2027-01-08",
+  "project_start": "2027-01-04",
+  "status_date": "2027-01-15",
+  "start_activity": "START",
+  "finish_activity": "FINISH",
+  "milestone_target": "2027-02-08",
+  "schema_version": 1
+}

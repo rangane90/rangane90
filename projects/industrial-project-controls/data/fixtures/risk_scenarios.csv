@@ -1,0 +1,4 @@
+scenario_id,activity_id,po_id,material_date,working_day_delay,incremental_cost_eur,drop_link,rationale
+current,MATERIAL,PO-017,2027-01-22,10,0,,Accept confirmed date and hold work until the kit is complete
+expedite,MATERIAL,PO-017,2027-01-19,7,4500,,Assume supplier confirms priority transport and two usable units by the earlier date
+resequence,MATERIAL,PO-017,2027-01-22,10,1800,MATERIAL:STAGE,Stage kit and install base frame first; retain material gate for final mechanical fit
