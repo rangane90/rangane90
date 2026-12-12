@@ -6,7 +6,7 @@
 
 I work in Service Data & Reporting at GE Vernova while pursuing an MSc in Data Science. I build dashboards and data pipelines that help teams make decisions about inventory, schedules, cost, and capacity.
 
-> **Work highlight:** Cut one internal Power BI refresh from **over 25 minutes to approximately 13–15 minutes** by filtering earlier, removing unused columns, and simplifying transformations.
+> **Work highlight:** Cut one internal Power BI refresh from **over 25 minutes to under 10 minutes**.
 
 ## Start here: one late part, three decisions
 
