@@ -10,12 +10,14 @@ I work in service data and reporting at GE Vernova while pursuing an MSc in Data
 
 ## Featured work
 
-**Start here: [Inventory Shortage Risk](projects/inventory-shortage-risk) and [Industrial Project Controls](projects/industrial-project-controls).** The same fictional late part appears in both: a planner sees what can't ship on time, and a project manager sees what that means for commissioning.
+[Open the live dashboards](https://rangane90.github.io/rangane90/) · No download required.
+
+**Start here: [Inventory Shortage Risk](https://github.com/rangane90/inventory-shortage-risk) and [Industrial Project Controls](https://github.com/rangane90/industrial-project-controls).** The same fictional late part appears in both: a planner sees what can't ship on time, and a project manager sees what that means for commissioning.
 
 | Case study | What you can see |
 | --- | --- |
-| [Inventory Availability & Shortage Risk](projects/inventory-shortage-risk) | Trace a two-unit shortage to a late delivery using dated stock, demand and PO receipts. |
-| [Industrial Project Schedule & Cost Controls](projects/industrial-project-controls) | Compare recovery options for a three-workday slip. Resequencing holds commissioning for €1,800 in the modeled case. |
+| [Inventory Availability & Shortage Risk](https://github.com/rangane90/inventory-shortage-risk) | Trace a two-unit shortage to a late delivery using dated stock, demand and PO receipts. [Live demo](https://rangane90.github.io/rangane90/inventory/) |
+| [Industrial Project Schedule & Cost Controls](https://github.com/rangane90/industrial-project-controls) | Compare recovery options for a three-workday slip. Resequencing holds commissioning for €1,800 in the modeled case. [Live demo](https://rangane90.github.io/rangane90/project-controls/) |
 | [Order Backlog Data Pipeline](projects/order-backlog-pipeline) | Reconcile weekly snapshots in DuckDB without mistaking missing rows for cancellations. |
 | [Demand Forecasting & Monitoring](projects/demand-forecasting-monitoring) | Evaluate a 24-hour model on 8,736 held-out hours: 37.8% lower MAE than a seasonal baseline in this historical backtest. |
 | [Warehouse Workforce Planning](projects/warehouse-workforce-planning) | Test whether staffing and overtime can absorb peak or absence scenarios, and see what work carries forward. |
