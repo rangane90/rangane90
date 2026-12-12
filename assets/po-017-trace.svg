@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="136" viewBox="0 0 720 136" role="img" aria-labelledby="title desc">
+<title id="title">PO-017: one late part, three decisions</title>
+<desc id="desc">Supplier delay: 14 calendar days. Inventory gap: two units. Schedule slip: three workdays before intervention.</desc>
+<rect x=".5" y=".5" width="719" height="135" rx="14" fill="#f3f1ea" stroke="#cbc7ba"/>
+<rect x="22" y="16" width="76" height="23" rx="11.5" fill="#172322"/>
+<text x="60" y="32" fill="#fffdf3" text-anchor="middle" font-family="monospace" font-size="13" font-weight="700">PO-017</text>
+<text x="111" y="32" fill="#4a544e" font-family="monospace" font-size="13" font-weight="700">FICTIONAL CASE</text>
+<g fill="none" stroke="#859a90" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M37 59h646"/><path d="m222 55 5 4-5 4m225-8 5 4-5 4"/></g>
+<g stroke="#f3f1ea" stroke-width="3"><circle cx="38" cy="59" r="7" fill="#0b6d67"/><circle cx="263" cy="59" r="7" fill="#0b6d67"/><circle cx="488" cy="59" r="7" fill="#ad841e"/></g>
+<g fill="#183031" font-family="system-ui, sans-serif" font-size="26" font-weight="750"><text x="28" y="95">14 days</text><text x="253" y="95">2 units</text><text x="478" y="95">3 workdays</text></g>
+<g fill="#4a544e" font-family="system-ui, sans-serif" font-size="17" font-weight="550"><text x="29" y="118">Supplier delay</text><text x="254" y="118">Short at need date</text><text x="479" y="118">Commissioning slip</text></g>
+</svg>
