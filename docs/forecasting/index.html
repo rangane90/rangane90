@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demand Forecasting &amp; Monitoring | Amit Rangane</title>
+<style>
+:root{--ink:#12273c;--soft:#40566c;--paper:#fcfbf7;--navy:#112d43;--teal:#086251;--line:#dce3e6;}
+*{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+header{background:var(--navy);color:#fff;padding:3rem 1.25rem 3.45rem;border-bottom:5px solid #78c8b3}
+.wrap{max-width:1070px;margin:auto} main{padding:1.55rem 1.25rem 3rem}
+p{max-width:74ch} h1{font-size:clamp(2rem,6.1vw,4.4rem);line-height:1.05;max-width:17ch;margin:.4rem 0 1rem;letter-spacing:-.043em}
+.kicker{color:#a7e9d8;letter-spacing:.095em;font-size:.79rem;text-transform:uppercase;font-weight:700}
+header p{color:#e0eaf0;font-size:1.05rem} h2{line-height:1.18;font-size:1.75rem;margin:.5rem 0 .65rem}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:.75rem;margin:0 0 1.5rem}
+.tile,.card{background:#fff;border:1px solid var(--line);border-radius:1rem;padding:1.15rem}
+.tile b{font-size:2rem;color:var(--teal);display:block;letter-spacing:-.05em;line-height:1.1;margin:.3rem 0}
+.tile small,.note,small,figcaption{color:var(--soft)} section{margin:1rem 0 1.65rem}
+figure{margin:0} figure img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:.7rem}
+figcaption{margin-top:.65rem;font-size:.92rem} .scroller{overflow:auto} table{width:100%;border-collapse:collapse;min-width:490px}
+th,td{text-align:left;padding:.7rem;border-bottom:1px solid var(--line)} th small{display:block;font-weight:400}
+thead th{font-size:.77rem;letter-spacing:.025em;text-transform:uppercase} .pill{border-radius:2rem;padding:.17rem .55rem;white-space:nowrap;font-size:.8rem;font-weight:700}
+.good{background:#dff5e8;color:#17543e} .bad{background:#ffe5de;color:#8e301b} .quiet{background:#edf1f4;color:#40566c}
+a{color:#005d8a;text-underline-offset:.2em} a:focus-visible{outline:2px solid #005d8a;outline-offset:3px}
+footer{border-top:1px solid var(--line);padding-top:1rem}
+</style>
+<link rel="stylesheet" href="dashboard.css">
+</head>
+<body><header><div class="wrap">
+<nav class="top" aria-label="Portfolio navigation"><a href="../">← Portfolio demos</a><a href="https://github.com/rangane90/demand-forecasting-monitoring">Source repository ↗</a></nav><div class="kicker">Portfolio case study · Energy analytics · Historical replay</div>
+<h1>When should a grid load forecast go on watch?</h1>
+<p>Compare a 24-hour machine-learning forecast with the same hour last week, and separate a broken input feed from a worsening model.</p>
+</div></header>
+<main class="wrap">
+<nav class="quick" aria-label="On this page"><a href="#evidence">Backtest</a><a href="#monitoring">Monitoring</a><a href="#data">Data and downloads</a></nav>
+<div class="tiles">
+ <div class="tile">Candidate MAE<b>1,629 MWh</b><small>vs. 2,618 MWh for the baseline</small></div>
+ <div class="tile">Lower overall MAE<b>37.8%</b><small>Both methods scored on 8,736 common hours</small></div>
+ <div class="tile">Lower peak MAE<b>33.9%</b><small>17:00–21:00 Europe/Berlin; 1,456 hours</small></div>
+</div>
+<section class="card" aria-labelledby="recommendation"><h2 id="recommendation">Recommendation</h2>
+<p>Use the candidate in a shadow trial and keep the weekly baseline as the fallback. The candidate had higher daily MAE on 81 of the 364 evaluated days. Before operational use, verify data availability in real time and investigate misses by holidays, weather, and unusual load events.</p></section>
+<section aria-labelledby="evidence"><h2 id="evidence">Backtest evidence</h2>
+<figure><a href="backtest.png" aria-label="Open full-size backtest figure"><img width="1705" height="1131" src="backtest.png" alt="Two charts: actual load and both forecasts on 10–16 February 2025, and comparison of mean absolute error across forecast hours 1 through 24."></a>
+<figcaption>Chart units are GWh for readability; the exported metrics are MWh. The first chart shows a fixed control week; the second uses all 8,736 common holdout hours. <a href="metrics.csv">Download the metric table</a>.</figcaption></figure>
+<div class="card" id="explorer" hidden>
+<span class="section-label">Holdout explorer</span>
+<h3>Compare by forecast hour</h3>
+<div class="controls"><label for="horizon">Forecast hour</label><select id="horizon"></select><small>Hour 1 starts at issue time. Lower error is better.</small></div>
+<div class="control-panels" aria-live="polite">
+<div class="readout"><small>Candidate MAE</small><b id="candidate-mae"></b></div>
+<div class="readout"><small>Weekly baseline MAE</small><b id="baseline-mae"></b></div>
+<div class="readout"><small>Relative difference</small><b id="relative-mae"></b></div>
+</div></div>
+</section>
+<section class="card" aria-labelledby="monitoring"><h2 id="monitoring">What would trigger an alert?</h2>
+<p class="note">Candidate thresholds were set from 2024 validation: weekly MAE above 3,012 MWh or above 1.012× baseline MAE. Missing, duplicate, or late observations (late when arrival logs exist) trigger feed triage before error scoring. In the holdout, 25 of 358 rolling windows raised a model alert. Overlapping windows are not independent incidents.</p>
+<div id="scenario-explorer" hidden>
+<div class="controls"><label for="scenario">Replay scenario</label><select id="scenario"></select></div>
+<p class="scenario-result" id="scenario-result" aria-live="polite"></p>
+</div>
+<div class="scroller" tabindex="0" role="region" aria-label="Monitoring scenario results">
+<table><thead><tr><th scope="col">Replay scenario</th><th scope="col">Feed</th><th scope="col">Model</th><th scope="col">Candidate MAE</th></tr></thead><tbody><tr><th scope='row'>historical control<small>Historical check</small></th><td><span class="pill good">Clear</span></td><td><span class="pill good">Clear</span></td><td>1,271 MWh</td></tr>
+<tr><th scope='row'>candidate forecast +10,000 MWh<small>Simulation</small></th><td><span class="pill good">Clear</span></td><td><span class="pill bad">Alert</span></td><td>9,320 MWh</td></tr>
+<tr><th scope='row'>three missing actuals<small>Simulation</small></th><td><span class="pill bad">Alert</span></td><td><span class="pill quiet">Not scored</span></td><td>—</td></tr>
+<tr><th scope='row'>late delivery metadata<small>Simulation</small></th><td><span class="pill bad">Alert</span></td><td><span class="pill quiet">Not scored</span></td><td>—</td></tr></tbody></table>
+</div><p class="note">The three failure cases are deliberately injected; none is evidence of real demand drift. Arrival timestamps are not in the archived export.</p>
+</section>
+<section class="card" aria-labelledby="data"><h2 id="data">Data and evaluation boundary</h2>
+<p>43,824 expected hours over five Berlin-local calendar years, with 0 missing aligned observations and 0 duplicated UTC hours in this archived extract. Each run issues at 00:00 UTC, with the candidate fitted before the holdout. The last partial UTC day was excluded.</p>
+<div class="downloads"><a href="data_validation.json" download>Data validation (JSON)</a><a href="monitoring.json" download>Monitoring checks (JSON)</a><a href="rolling_monitor_2025.csv" download>Rolling alerts (CSV)</a><a href="predictions_2025.csv.gz" download>Hourly predictions (CSV.GZ)</a></div>
+</section>
+<footer>Data: <a href="https://www.smard.de/en/downloadcenter/download-market-data/">Bundesnetzagentur | SMARD.de</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Historical portfolio experiment, not a live forecast or dispatch tool.</footer>
+</main><script src="explore.js" defer></script></body></html>

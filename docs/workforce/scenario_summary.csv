@@ -1,0 +1,7 @@
+scenario,label,new_lines,completed_lines,end_backlog,worst_shift_backlog,flagged_shifts,overtime_hours,overtime_cost_eur,labor_cost_eur
+baseline,Baseline,4085,4085,0,90,6,0.00,0.00,5040.00
+peak,Peak +25%,5109,4200,909,916,10,0.00,0.00,5040.00
+absence,AM absence,4085,4060,25,200,10,0.00,0.00,4872.00
+targeted_ot,Targeted overtime,4085,4085,0,90,6,2.00,72.00,5112.00
+peak_ot,Peak with overtime,5109,4600,509,556,10,20.00,720.00,5760.00
+flex_am,Wednesday flex,4085,4085,0,60,3,0.00,0.00,5208.00

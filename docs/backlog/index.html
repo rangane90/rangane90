@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Interactive order snapshot comparison and planner queue. A synthetic operations analytics case by Amit Rangane.">
+  <meta name="theme-color" content="#111f2d">
+  <title>Order Backlog Review | Amit Rangane</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#queue">Skip to order lines</a>
+  <header class="mast">
+    <div class="wrap">
+      <nav aria-label="Portfolio links"><a href="../">← All demos</a><a href="https://github.com/rangane90/order-backlog-pipeline">View source ↗</a></nav>
+      <p class="overline"><span>03</span> OPERATIONS ANALYTICS <i></i> RHEINWERK INDUSTRIAL</p>
+      <h1>Weekly backlog review</h1>
+      <p class="intro">What moved, which orders need action, and can the planner trust the comparison?</p>
+      <div class="tags"><span>1–8 Jan 2027</span><span>2 sites</span><span>Synthetic data</span></div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="summary" aria-label="Snapshot summary">
+      <div class="metric"><span id="delayed">2</span><h2>Delayed lines</h2><p>Planned date moved later</p></div>
+      <div class="metric"><span id="overdue">6</span><h2>Overdue open units</h2><p>Past promise at cutoff</p></div>
+      <div class="metric"><span id="quarantined">3</span><h2>Quarantined rows</h2><p>Not trusted for comparison</p></div>
+    </section>
+    <section class="feature" aria-labelledby="trace">
+      <div>
+        <p class="eyebrow">01 / SUPPLIER TRACE</p>
+        <h2 id="trace">A late PO puts 12 units at risk</h2>
+        <p><strong>SO-017 · SITE-A · PART-017 · PO-017 line 1</strong></p>
+        <p>Procurement should confirm the revised ETA before planning an expedite or resetting the customer commitment.</p>
+      </div>
+      <div class="trace">
+        <div><small>ORIGINAL PLAN</small><span>8 Jan</span></div>
+        <span class="arrow" aria-hidden="true">→</span>
+        <div><small>REVISED PLAN</small><span>22 Jan</span></div>
+        <strong>+14 days</strong>
+      </div>
+      <a class="link-button" id="trace-link" href="#queue">Find SO-017 in the queue →</a>
+    </section>
+    <section class="queue" id="queue" aria-labelledby="queue-title">
+      <p class="eyebrow">02 / PLANNER WORKBENCH</p>
+      <div class="section-title"><h2 id="queue-title">Explore the order lines</h2><a href="planner_exceptions.csv" download>Download exceptions CSV ↓</a></div>
+      <div class="filters">
+        <label>View<select id="view"><option value="queue">Planner exceptions</option><option value="all">All weekly changes</option></select></label>
+        <label>Transition<select id="transition"><option value="">All transitions</option></select></label>
+        <label class="search">Find order, part or PO<input id="filter" type="search" placeholder="e.g. PO-017"></label>
+      </div>
+      <p class="count" id="result-count" role="status"></p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Order comparison table, scroll horizontally if needed">
+        <table>
+          <caption class="sr">Previous and current snapshots by order line. Select an order for details.</caption>
+          <thead><tr><th scope="col">Order</th><th scope="col">Transition</th><th scope="col">Planned ship date</th><th scope="col">Open units</th></tr></thead>
+          <tbody id="results"></tbody>
+        </table>
+      </div>
+      <article id="detail" class="detail" tabindex="-1" hidden></article>
+      <noscript><p>Interactive filtering requires JavaScript. <a href="weekly_changes.csv" download>Download all weekly changes</a>.</p></noscript>
+    </section>
+    <section class="audit" aria-labelledby="audit-title">
+      <div><p class="eyebrow">03 / QUALITY GATE</p><h2 id="audit-title">Can we trust the comparison?</h2>
+      <p>Both weekly exports passed the file hash, scope and row-count checks. One order wasn't present in the current snapshot. It is <strong>unobserved, not cancelled</strong>.</p>
+      <ul class="downloads"><li><a href="weekly_changes.csv" download>All changes CSV ↓</a></li><li><a href="quarantine.csv" download>Quarantine CSV ↓</a></li><li><a href="qa_report.json" download>Audit JSON ↓</a></li></ul></div>
+      <div class="reconcile"><h3>8 Jan · 14 source rows</h3><div class="bar" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        <dl><div><dt>Staged</dt><dd>9</dd></div><div><dt>Older version</dt><dd>1</dd></div><div><dt>Duplicate</dt><dd>1</dd></div><div><dt>Quarantined</dt><dd>3</dd></div></dl>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">Amit Rangane · Fictional case study. No employer or customer records are used.</footer>
+</body>
+</html>

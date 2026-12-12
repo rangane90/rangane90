@@ -1,0 +1,24 @@
+{
+  "start_inclusive_utc": "2020-12-31T23:00:00+00:00",
+  "end_exclusive_utc": "2025-12-31T23:00:00+00:00",
+  "expected_hours": 43824,
+  "rows_from_source": 43824,
+  "missing_timestamp_count": 0,
+  "missing_or_invalid_value_count": 0,
+  "invalid_nonempty_value_count": 0,
+  "duplicate_utc_timestamp_count": 0,
+  "repeated_local_start_count_resolved_as_dst": 5,
+  "missing_aligned_observations": 0,
+  "first_missing_utc": [],
+  "incident_notice": "https://www.smard.de/en/smard-data-gaps-216650",
+  "incident_day_2025_03_31_berlin": {
+    "hours_expected": 24,
+    "hours_with_values": 24,
+    "interpretation": "Complete values in this archived extract do not verify publication punctuality or reconciliation with original TSO reports."
+  },
+  "holdout_issues": 364,
+  "holdout_candidate_rows": 8736,
+  "holdout_paired_scored_rows": 8736,
+  "holdout_excluded_unpaired_rows": 0,
+  "holdout_end_exclusive_utc": "2025-12-31T00:00:00+00:00"
+}

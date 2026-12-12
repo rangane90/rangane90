@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Compare warehouse staffing, absence, and overtime scenarios using a reproducible synthetic case study by Amit Rangane.">
+<title>Warehouse Workforce Planning | Amit Rangane</title>
+<style>
+:root{color-scheme:light;--ink:#30231e;--muted:#604a3f;--cream:#f8efe3;--line:#dcccbc;--copper:#84432e;--paper:#fffaf4;--teal:#21594f}
+*{box-sizing:border-box}body{margin:0;background:#fdf8f3;color:var(--ink);font:16px/1.5 system-ui,sans-serif}.wrap{width:min(calc(100% - 32px),1040px);margin:auto}nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 0}
+a{color:var(--copper);text-underline-offset:.2em}a:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--copper);outline-offset:3px}nav a{font-size:.875rem;font-weight:650;min-height:44px;display:inline-flex;align-items:center}
+.hero{background:var(--cream);border-left:7px solid #402820;border-radius:20px;padding:clamp(22px,5vw,39px)}.eyebrow{display:block;color:var(--copper);font-size:.73rem;font-weight:750;letter-spacing:.13em;text-transform:uppercase}
+h1{font-size:clamp(2rem,6.8vw,4rem);line-height:1.04;letter-spacing:-.06em;margin:.22em 0;max-width:18ch}p{margin:.5em 0 0;color:var(--muted)}.hero p{max-width:60ch}
+.panel{border:1px solid var(--line);border-radius:16px;background:var(--paper);padding:clamp(15px,3vw,25px);margin:16px 0}
+.selector{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap}.selector label{display:block;font-weight:700;font-size:.92rem;margin-bottom:4px}select{min-height:44px;padding:7px 35px 7px 12px;border:1px solid #a87d69;border-radius:8px;background:#fff;margin:0;color:var(--ink);font:inherit;max-width:100%}h2{font-size:clamp(1.2rem,3vw,1.52rem);line-height:1.15;letter-spacing:-.02em;margin:0}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);margin:18px 0;gap:8px}.metrics div{background:#f8efe3;border-radius:9px;padding:10px 12px;min-width:0}.metrics dt{font-size:.78rem;color:var(--muted)}.metrics dd{font-size:clamp(1.23rem,3.8vw,1.75rem);letter-spacing:-.03em;font-weight:720;margin:0;font-variant-numeric:tabular-nums}.decision{border-left:3px solid var(--teal);padding-left:11px;color:#294a44}
+.chart{margin-top:15px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.day{padding:8px;border:1px solid var(--line);border-radius:10px}.day h3{margin:0 0 8px;font-size:.88rem}.shift{display:grid;grid-template-columns:1.4rem minmax(0,1fr) 2rem;align-items:center;gap:5px;font-size:.76rem}.shift + .shift{margin-top:7px}.shift b{text-align:right;font-variant-numeric:tabular-nums}.track{height:8px;background:#eaded0;border-radius:6px;overflow:hidden}.track span{display:block;height:100%;border-radius:6px;background:var(--copper)}.caption{font-size:.79rem}
+.scroll{overflow:auto;margin-top:12px}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.91rem}th,td{text-align:right;padding:8px;border-bottom:1px solid #e8dccf;white-space:nowrap}th:first-child,td:first-child{text-align:left}th{background:#f6ecdf;color:var(--muted)}tbody tr:last-child td{border-bottom:0}td.alert{color:#84432e;font-weight:750}
+.links{display:flex;flex-wrap:wrap;gap:4px 18px}.links a{min-height:44px;display:inline-flex;align-items:center;font-size:.91rem;font-weight:650}footer{padding:2px 0 24px;color:var(--muted);font-size:.88rem}
+@media(max-width:720px){.metrics{grid-template-columns:repeat(2,1fr)}.chart{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:390px){.wrap{width:calc(100% - 24px)}.selector select{width:100%}.selector>div{width:100%}.day{padding:7px}}
+</style>
+<script defer src="evidence.js"></script>
+<script defer src="demo.js"></script>
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="Portfolio"><a href="../">← Portfolio demos</a><a href="https://github.com/rangane90/warehouse-workforce-planning">Source on GitHub ↗</a></nav>
+<main>
+<header class="hero">
+<span class="eyebrow">Warehouse operations / Rheinwerk Industrial</span>
+<h1>Where will the warehouse fall behind?</h1>
+<p>Try a staffing change, an absence, or a demand spike. Compare backlog and labor cost across one fictional week.</p>
+</header>
+<section class="panel" aria-labelledby="model-title">
+<div class="selector"><h2 id="model-title">Scenario comparison</h2><div><label for="scenario">Staffing and workload</label>
+<select id="scenario">
+<option value="baseline">Baseline</option>
+<option value="flex_am">Wednesday flex worker</option>
+<option value="absence">Monday absence</option>
+<option value="targeted_ot">Monday targeted overtime</option>
+<option value="peak">Peak demand (+25%)</option>
+<option value="peak_ot">Peak demand with overtime</option>
+</select></div></div>
+<div aria-live="polite" aria-atomic="true">
+<dl class="metrics"><div><dt>Worst shift backlog</dt><dd id="worst">90</dd></div><div><dt>Friday-end backlog</dt><dd id="final">0</dd></div><div><dt>Overtime hours</dt><dd id="overtime">0</dd></div><div><dt>Modeled labor</dt><dd id="cost">€5,040</dd></div></dl>
+<p class="decision" id="decision">The team clears the week, but Wednesday AM leaves 90 lines for the next shift.</p>
+</div>
+<noscript><p>Interactive switching requires JavaScript. <a href="shift_heatmap.svg">View all scenarios in the static scorecard</a>.</p></noscript>
+</section>
+<section class="panel" aria-labelledby="carry-title">
+<h2 id="carry-title">Lines left at each shift end</h2><p class="caption">SITE-A · Jan 4–8, 2027 · Europe/Berlin local dates. Bars share the same 0–1,000 line scale.</p>
+<div class="chart" id="chart"></div>
+</section>
+<section class="panel" aria-labelledby="reconcile-title">
+<h2 id="reconcile-title">Reconcile the shift</h2><p class="caption">New lines plus carry-in, less completed lines, equals carry-out to the next shift.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Shift reconciliation table; scroll horizontally if needed"><table aria-label="Selected scenario shift totals"><thead><tr><th scope="col">Shift</th><th scope="col">Staff</th><th scope="col">New</th><th scope="col">Carry-in</th><th scope="col">Completed</th><th scope="col">Carry-out</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+<section class="panel" aria-labelledby="evidence-title"><h2 id="evidence-title">Download the evidence</h2><div class="links"><a href="scenario_summary.csv" download>Scenario summary CSV ↓</a><a href="shift_capacity.csv" download>Shift records CSV ↓</a><a href="shift_heatmap.svg">All-scenario heatmap ↗</a></div></section>
+</main>
+<footer>Synthetic group-level model. No employee records, real payroll rules, or measured employer results.</footer>
+</div>
+</body>
+</html>

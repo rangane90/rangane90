@@ -1,0 +1,5 @@
+scenario,target_reason,minutes_saved,setup_cost_eur,order_lines,eligible,excluded,late,late_pct,median_min,p90_min,change_pp
+baseline,,0,0,4085,4065,20,985,24.23,21.0,54.0,0
+conservative,Staging queue,8,350.0,4085,4065,20,875,21.53,21.0,49.0,-2.71
+proposed,Staging queue,15,350.0,4085,4065,20,772,18.99,20.0,46.0,-5.24
+optimistic,Staging queue,22,350.0,4085,4065,20,671,16.51,20.0,41.0,-7.72

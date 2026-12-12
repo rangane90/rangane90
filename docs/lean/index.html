@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pick-to-Pack Handoff | Amit Rangane</title>
+<meta name="description" content="Interactive Lean Six Sigma portfolio case. Compare a fictional warehouse baseline with simulated staging-lane improvements.">
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hero">
+  <div class="wrap">
+    <nav aria-label="Portfolio"><a href="../">← All demos</a><a href="https://github.com/rangane90/lean-six-sigma-pick-to-pack">Source on GitHub ↗</a></nav>
+    <p class="eyebrow">Rheinwerk Industrial · Site A</p>
+    <h1>Where pick-to-pack<br class="desktop"> slows down</h1>
+    <p class="subtitle">A Lean Six Sigma case about handoff delays. Which change is worth piloting before you alter the warehouse layout?</p>
+    <div class="chips"><span>Fictional data</span><span>4–8 Jan 2027 · Berlin time</span><span>DMAIC</span></div>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <section class="summary" aria-label="Baseline and simulated results">
+    <div class="card kpi"><span>Baseline late rate</span><strong>24.23%</strong><small>985 late / 4,065 eligible</small></div>
+    <div class="card kpi feature" id="scenario-output" role="status" aria-live="polite" aria-atomic="true"><span id="scenario-name">Proposed · simulated</span><strong id="scenario-rate">18.99%</strong><small id="scenario-change">−5.24 pp vs. baseline · 772 late</small></div>
+    <div class="card kpi"><span>Excluded from baseline</span><strong>20</strong><small>10 missing pack scans · 10 inverted pairs</small></div>
+  </section>
+  <div class="split">
+    <section class="card panel" aria-labelledby="test-heading">
+      <div class="kicker">Improve / scenario</div>
+      <h2 id="test-heading">Test a staging lane</h2>
+      <p>Model a shorter wait for late lines coded “Staging queue.” Keep the same orders, shifts and volumes.</p>
+      <label for="scenario">Select scenario</label>
+      <select id="scenario">
+        <option value="conservative">Conservative · 8 minutes</option>
+        <option value="proposed" selected>Proposed · 15 minutes</option>
+        <option value="optimistic">Optimistic · 22 minutes</option>
+      </select>
+      <p class="scenario-detail" id="scenario-detail">15 minutes removed per targeted late line; assumed one-time setup cost €350.</p>
+      <p class="note"><strong>Decision:</strong> Pilot on comparable shifts first. This simulation does not establish cause, savings or ROI.</p>
+    </section>
+    <section class="card panel" aria-labelledby="pareto-heading">
+      <div class="kicker">Analyze / Pareto</div>
+      <h2 id="pareto-heading">What to investigate first</h2>
+      <p>Primary reason counts across the 985 late handoffs. Queue codes alone are not proof of cause.</p>
+      <div class="bars" aria-label="Ranked reason counts">
+        <div><p><span>Staging queue</span><strong>565</strong></p><div class="track"><div style="width:100%"></div></div></div>
+        <div><p><span>Pack materials unavailable</span><strong>191</strong></p><div class="track"><div style="width:33.81%"></div></div></div>
+        <div><p><span>Label exception</span><strong>153</strong></p><div class="track"><div style="width:27.08%"></div></div></div>
+        <div><p><span>Other</span><strong>76</strong></p><div class="track"><div style="width:13.45%"></div></div></div>
+      </div>
+    </section>
+  </div>
+  <section class="card panel chronology" aria-labelledby="shift-heading">
+    <div class="shift-head">
+      <div><div class="kicker">Measure / control</div><h2 id="shift-heading">Check the shift pattern</h2><p>Late means more than 30 minutes from pick complete to pack start. <a href="data/process-map.svg">See the process map</a>.</p></div>
+      <div><label for="shift">Show shifts</label><select id="shift"><option value="all">All shifts</option><option value="AM">AM · 06:00–14:00</option><option value="PM">PM · 14:00–22:00</option></select></div>
+    </div>
+    <p id="shift-summary" class="context" aria-live="polite">All shifts · 985 / 4,065 eligible late (24.23%).</p>
+    <p class="muted">Above 20% for two comparable consecutive shifts triggers a review. This is an action threshold, not a statistical control limit.</p>
+    <details open>
+      <summary>View shift results</summary>
+      <table>
+        <caption class="sr">Late handoffs and exclusions per shift</caption>
+        <thead><tr><th scope="col">Jan 2027</th><th scope="col">Eligible</th><th scope="col">Late</th><th scope="col">Excluded</th><th scope="col">Late rate</th></tr></thead>
+        <tbody id="shift-rows">
+          <tr data-shift="AM"><th scope="row">04 · AM</th><td>478</td><td>152</td><td>2</td><td>31.80%</td></tr>
+          <tr data-shift="PM"><th scope="row">04 · PM</th><td>338</td><td>73</td><td>2</td><td>21.60%</td></tr>
+          <tr data-shift="AM"><th scope="row">05 · AM</th><td>418</td><td>79</td><td>2</td><td>18.90%</td></tr>
+          <tr data-shift="PM"><th scope="row">05 · PM</th><td>363</td><td>78</td><td>2</td><td>21.49%</td></tr>
+          <tr data-shift="AM"><th scope="row">06 · AM</th><td>508</td><td>144</td><td>2</td><td>28.35%</td></tr>
+          <tr data-shift="PM"><th scope="row">06 · PM</th><td>378</td><td>87</td><td>2</td><td>23.02%</td></tr>
+          <tr data-shift="AM"><th scope="row">07 · AM</th><td>453</td><td>134</td><td>2</td><td>29.58%</td></tr>
+          <tr data-shift="PM"><th scope="row">07 · PM</th><td>408</td><td>76</td><td>2</td><td>18.63%</td></tr>
+          <tr data-shift="AM"><th scope="row">08 · AM</th><td>393</td><td>85</td><td>2</td><td>21.63%</td></tr>
+          <tr data-shift="PM"><th scope="row">08 · PM</th><td>328</td><td>77</td><td>2</td><td>23.48%</td></tr>
+        </tbody>
+      </table>
+    </details>
+  </section>
+  <section class="card panel downloads" aria-labelledby="data-heading">
+    <div><div class="kicker">Evidence / CSV</div><h2 id="data-heading">Take the data with you</h2><p>These are the exported demo results, not employer records.</p></div>
+    <div class="links">
+      <a href="data/scenario_summary.csv" download>Scenario comparison ↓</a>
+      <a href="data/pareto.csv" download>Reason counts ↓</a>
+      <a href="data/shift_breakdown.csv" download>Shift breakdown ↓</a>
+      <a href="data/measurement-sample.csv" download>Handoff sample ↓</a>
+    </div>
+  </section>
+</main>
+<footer class="wrap footer">
+  <span>Amit Rangane · Operations Analytics Portfolio</span>
+  <a href="https://github.com/rangane90/lean-six-sigma-pick-to-pack/blob/main/docs/charter-and-controls.md">Read the pilot and control plan ↗</a>
+</footer>
+</body>
+</html>

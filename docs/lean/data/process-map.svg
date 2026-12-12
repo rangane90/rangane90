@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 239" width="1000" height="239" role="img" aria-label="Release, pick complete, wait in staging, then pack start. Time is measured between pick complete and pack start.">
+<rect width="1000" height="239" rx="14" fill="#eef1f5"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#243b53">
+<text x="34" y="46" font-weight="700" font-size="25">Pick-to-pack measurement boundary</text>
+<text x="34" y="73" font-size="15">SITE-A / PACK FLOW</text>
+<g fill="#fff">
+<rect x="34" y="104" width="165" height="54" rx="9"/>
+<rect x="226" y="104" width="219" height="54" rx="9"/>
+<rect x="473" y="104" width="248" height="54" rx="9" fill="#d0e7e4"/>
+<rect x="750" y="104" width="216" height="54" rx="9"/>
+</g>
+<g font-size="16" font-weight="700" text-anchor="middle">
+<text x="116" y="138">Release</text><text x="335" y="138">Pick complete</text>
+<text x="595" y="138">Wait in staging</text><text x="859" y="138">Pack start</text>
+<text x="213" y="137">→</text><text x="459" y="137">→</text><text x="735" y="137">→</text>
+</g>
+<path d="M335 167v19h524v-19" fill="none" stroke="#287a78" stroke-width="2"/>
+<text x="597" y="217" text-anchor="middle" font-size="16" font-weight="700" fill="#286968">Elapsed wait  ·  Late only if greater than 30 minutes</text>
+</g>
+</svg>

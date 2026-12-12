@@ -1,0 +1,76 @@
+{
+  "thresholds": {
+    "calibration": "2024 only; 95th percentile of complete rolling 168h windows ending 23:00 UTC",
+    "calibration_windows": 360,
+    "mae_mwh_p95": 3012.364616050361,
+    "mae_ratio_p95": 1.012410920876071,
+    "holdout_windows": 358,
+    "holdout_model_alert_windows": 25
+  },
+  "scenarios": [
+    {
+      "scenario": "historical control",
+      "simulated": false,
+      "from_utc": "2025-02-10T00:00:00+00:00",
+      "to_utc_exclusive": "2025-02-17T00:00:00+00:00",
+      "missing_or_invalid": 0,
+      "duplicate_rows": 0,
+      "unexpected_timestamps": 0,
+      "late_reports": null,
+      "feed_alert": false,
+      "model_alert": false,
+      "candidate_mae_mwh": 1271.388,
+      "baseline_mae_mwh": 1564.508,
+      "mae_ratio": 0.8126,
+      "model_status": "evaluated"
+    },
+    {
+      "scenario": "candidate forecast +10,000 MWh",
+      "simulated": true,
+      "from_utc": "2025-02-10T00:00:00+00:00",
+      "to_utc_exclusive": "2025-02-17T00:00:00+00:00",
+      "missing_or_invalid": 0,
+      "duplicate_rows": 0,
+      "unexpected_timestamps": 0,
+      "late_reports": null,
+      "feed_alert": false,
+      "model_alert": true,
+      "candidate_mae_mwh": 9320.193,
+      "baseline_mae_mwh": 1564.508,
+      "mae_ratio": 5.9573,
+      "model_status": "evaluated"
+    },
+    {
+      "scenario": "three missing actuals",
+      "simulated": true,
+      "from_utc": "2025-02-10T00:00:00+00:00",
+      "to_utc_exclusive": "2025-02-17T00:00:00+00:00",
+      "missing_or_invalid": 3,
+      "duplicate_rows": 0,
+      "unexpected_timestamps": 0,
+      "late_reports": null,
+      "feed_alert": true,
+      "model_alert": null,
+      "candidate_mae_mwh": null,
+      "baseline_mae_mwh": null,
+      "mae_ratio": null,
+      "model_status": "suppressed: resolve feed alert first"
+    },
+    {
+      "scenario": "late delivery metadata",
+      "simulated": true,
+      "from_utc": "2025-02-10T00:00:00+00:00",
+      "to_utc_exclusive": "2025-02-17T00:00:00+00:00",
+      "missing_or_invalid": 0,
+      "duplicate_rows": 0,
+      "unexpected_timestamps": 0,
+      "late_reports": 1,
+      "feed_alert": true,
+      "model_alert": null,
+      "candidate_mae_mwh": null,
+      "baseline_mae_mwh": null,
+      "mae_ratio": null,
+      "model_status": "suppressed: resolve feed alert first"
+    }
+  ]
+}
