@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-demo="inventory">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shortage desk · Rheinwerk Industrial</title>
+<title>Shortage desk · Rheinwerk Industrial</title><script src="../portfolio-assets/demo-theme.js?v=audit-1"></script>
 <style>
 :root{color-scheme:light;--bg:#f4f3ed;--ink:#172a27;--muted:#4b625d;--line:#d6ded6;--pine:#103b33;--paper:#fffefa;--mint:#d4ead4;--red:#862e23;--peach:#ffeadc;--amber:#744008;--blue:#165399}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
@@ -20,31 +20,55 @@ main{padding:24px 0 46px}.panel{background:var(--paper);border:1px solid var(--l
 .portfolio-nav a,.portfolio-downloads a{color:#663521;text-decoration:underline;text-underline-offset:3px}
 .portfolio-nav a:focus-visible,.portfolio-downloads a:focus-visible{outline:2px solid #944929;outline-offset:3px}
 .portfolio-downloads ul{display:flex;flex-wrap:wrap;gap:10px 24px;padding-left:1.2em}
-</style></head>
-<body><nav aria-label="Portfolio demos" class="portfolio-nav"><a href="../">All portfolio demos</a><a href="https://github.com/rangane90/inventory-shortage-risk">Case study and source on GitHub</a></nav>
+[hidden]{display:none!important}
+.filters label{min-width:145px}
+.filters label.action-field{min-width:174px}
+.filters select,.filters input{min-height:44px}
+.filters .filter-error{flex-basis:100%;margin:0;color:var(--red);font-weight:650;font-size:.88rem}
+.filters input[aria-invalid=true]{border:2px solid var(--red)}
+.fallback-facts li{margin:.33em 0}
+#part-status-heading{min-width:132px}
+@media(max-width:520px){.filters label,.filters label.action-field{min-width:0;flex:1 1 43%}.filters label.action-field{flex-basis:100%}.filters button{min-width:90px}}
+@media(max-width:345px){.filters label{flex-basis:100%}}
+</style><link rel="stylesheet" href="../portfolio-assets/demo-theme.css?v=audit-1">
+</head>
+<body><nav aria-label="Portfolio demos" class="portfolio-nav"><a href="../#work">All portfolio demos</a><a href="https://github.com/rangane90/inventory-shortage-risk">Case study and source on GitHub</a></nav>
 <header><div class="container"><span class="brand">Rheinwerk Industrial</span><span class="small tag">Fictional data · planning case</span></div></header>
-<section class="hero"><div class="container"><div><div class="small">Material availability / Allocation desk</div><h1>Shortage Desk</h1><p>See what won't be ready on its need date, and where an inbound receipt can recover it.</p></div><div class="brief"><span class="small">Sample decision</span><p id="hero-text">Review the highest-priority shortage and its supply trace below.</p></div></div></section>
+<section class="hero"><div class="container"><div><div class="small">Material availability / Allocation desk</div><h1>Shortage Desk</h1><p>See what won't be ready on its need date, and where an inbound receipt can recover it.</p></div><div class="brief"><span class="small">Sample decision</span><p id="hero-text">WO-100/1 misses 2 drive couplings on January 8. Ask whether PO-017 can arrive before committing the installation.</p></div></div></section>
 <main class="container">
+<section class="panel" id="static-summary" aria-labelledby="summary-title">
+<h2 id="summary-title">Snapshot summary</h2>
+<p class="sub">January 4, 2027 · Fictional planning snapshot</p>
+<p>The snapshot has <strong>7 work-order lines, 2 at risk and 3 pieces short</strong> at their need dates. Confirmed purchase orders cover <strong>4.2%</strong> of required pieces on time. Two incoming records were excluded.</p>
+<ul class="fallback-facts">
+<li><strong>Expedite WO-100/1:</strong> SITE-A needs 12 units of PART-017 on January 8. Ten are available on time; PO-017/1/1 covers the other two on January 22.</li>
+<li><strong>Replan WO-102/1:</strong> SITE-A is one unit short of PART-035 on January 14 and there is no eligible receipt to cover it.</li>
+</ul>
+<p>Interactive filters require JavaScript. The CSV downloads below include the full assembly risk, component allocations, stock ledger, and exclusions.</p>
+</section>
+<div id="interactive" hidden>
 <form class="panel filters" aria-label="Filter report" onsubmit="return false">
-<label>Site<select id="site"></select></label><label>Part<select id="part"></select></label><label>Recommendation<select id="action"><option value="">All recommendations</option><option>Expedite</option><option>Replan</option><option>Monitor</option></select></label>
+<label>Site<select id="site"></select></label><label>Part<select id="part"></select></label><label class="action-field">Assembly action<select id="action"><option value="">All actions</option><option>Expedite</option><option>Replan</option><option>Monitor</option></select></label>
 <label>Need from<input type="date" id="from"></label><label>Need through<input type="date" id="to"></label><button class="secondary" id="reset" type="button">Reset</button>
+<p class="filter-error" id="date-error" role="alert" hidden></p>
 </form>
 <p class="sub" id="scope" role="status"></p>
 <section class="metrics" aria-label="Filtered inventory indicators">
-<div class="m hot"><span class="small">At-risk demand lines</span><span class="num" id="risk"></span><small>Distinct lines with a miss</small></div>
-<div class="m"><span class="small">Short at need date</span><span class="num" id="short"></span><small>Pieces not available on time</small></div>
-<div class="m"><span class="small">Covered on time by POs</span><span class="num" id="po"></span><small>Share of selected demand units</small></div>
+<div class="m hot"><span class="small">At-risk demand lines</span><span class="num" id="risk"></span><small>Matching assemblies with any part short</small></div>
+<div class="m"><span class="small">Short at need date</span><span class="num" id="short"></span><small id="short-scope">Pieces across matching requirements</small></div>
+<div class="m"><span class="small">Covered on time by POs</span><span class="num" id="po"></span><small id="po-scope">Share of matching demand units</small></div>
 <div class="m"><span class="small">Supply exceptions</span><span class="num" id="exceptions-count"></span><small>Whole snapshot, unfiltered</small></div>
 </section>
 <div class="group">
-<section class="panel"><h2>Which parts are blocking work?</h2><p class="sub">On-time shortage pieces by component and site.</p><ul class="bars" id="bars"></ul></section>
+<section class="panel"><h2>Which parts are blocking work?</h2><p class="sub" id="chart-scope">Short pieces on their need date by component and site.</p><ul class="bars" id="bars"></ul></section>
 <section class="panel"><h2>Planner actions</h2><dl class="sub"><dt><strong>Expedite</strong></dt><dd>A receipt recovers the gap after the need date. Confirm the ETA or pull it in.</dd><dt><strong>Replan</strong></dt><dd>Eligible inbound supply doesn't fully cover the gap. Re-sequence work or confirm other supply.</dd><dt><strong>Monitor</strong></dt><dd>Demand is covered on time. Review safety stock separately.</dd></dl></section>
 </div>
-<section class="panel"><h2>Assembly readiness</h2><p class="sub">One row per work-order line. Part filter scopes this view to that component. Open a row for its component trace.</p><div class="wrap" tabindex="0" role="region" aria-label="Assembly readiness table"><table><caption class="sr">Readiness by work-order line</caption><thead><tr><th scope="col">Work-order line</th><th scope="col">Assembly</th><th scope="col">Site</th><th scope="col">Need date</th><th scope="col">Short parts</th><th scope="col">Full recovery</th><th scope="col">Action</th></tr></thead><tbody id="assemblies"></tbody></table></div></section>
-<section class="panel" id="detail" hidden><h2 tabindex="-1" id="detail-title">Component trace</h2><p class="sub">PO references show allocation actually applied. Selecting a part shows its stock ledger at this site.</p><div class="wrap" tabindex="0" role="region" aria-label="Selected order components table"><table><caption class="sr">Component quantities and receipts</caption><thead><tr><th scope="col">Part</th><th scope="col">Required</th><th scope="col">Reserved</th><th scope="col">On time</th><th scope="col">Short</th><th scope="col">Filled late</th><th scope="col">Unresolved</th><th scope="col">Receipt applied</th></tr></thead><tbody id="components"></tbody></table></div>
+<section class="panel"><h2>Assembly readiness</h2><p class="sub">One row per work-order line. A part filter finds assemblies that use that component. Recovery and action always cover the entire assembly. Open a row to see all its components.</p><div class="wrap" tabindex="0" role="region" aria-label="Assembly readiness table"><table><caption class="sr">Readiness by work-order line</caption><thead><tr><th scope="col">Work-order line</th><th scope="col">Assembly</th><th scope="col">Site</th><th scope="col">Need date</th><th scope="col">Short parts (all)</th><th scope="col">Full recovery</th><th scope="col">Assembly action</th><th scope="col" id="part-status-heading" hidden>Selected part</th></tr></thead><tbody id="assemblies"></tbody></table></div></section>
+<section class="panel" id="detail" hidden><h2 tabindex="-1" id="detail-title">Component trace</h2><p class="sub" id="detail-scope">All components in this assembly. Selecting a part shows its stock ledger at this site.</p><div class="wrap" tabindex="0" role="region" aria-label="Selected order components table"><table><caption class="sr">Component quantities and receipts</caption><thead><tr><th scope="col">Part</th><th scope="col">Required</th><th scope="col">Reserved</th><th scope="col">On time</th><th scope="col">Short</th><th scope="col">Filled late</th><th scope="col">Unresolved</th><th scope="col">Receipt applied</th></tr></thead><tbody id="components"></tbody></table></div>
 <div class="callout"><h3 id="ledger-title">Site / part ledger</h3><p class="sub">Event dates only. Free stock excludes hard reservations; safety-stock risk is separate from missed demand.</p><div class="wrap" tabindex="0" role="region" aria-label="Site part ledger table"><table><caption class="sr">Stock and overdue quantities on events</caption><thead><tr><th scope="col">Date</th><th scope="col">Opening</th><th scope="col">Receipts</th><th scope="col">Used</th><th scope="col">Closing</th><th scope="col">Overdue</th><th scope="col">Safety stock</th><th scope="col">Safety status</th></tr></thead><tbody id="ledger"></tbody></table></div></div>
 </section>
 <section class="panel"><details><summary>Supply exceptions · whole snapshot</summary><p class="sub">Excluded or questionable records. Resolve before using this logic in a live process.</p><div class="wrap" tabindex="0" role="region" aria-label="Supply exceptions table"><table><caption class="sr">Source exceptions</caption><thead><tr><th scope="col">Source</th><th scope="col">Record</th><th scope="col">Reason</th></tr></thead><tbody id="exceptions"></tbody></table></div></details></section>
+</div>
 <section class="panel portfolio-downloads"><h2>Download the evidence</h2><ul><li><a href="assembly_risk.csv" download>Assembly risk CSV</a></li><li><a href="component_allocation.csv" download>Component allocation CSV</a></li><li><a href="site_part_daily_balance.csv" download>Site / part ledger CSV</a></li><li><a href="exceptions.csv" download>Supply exceptions CSV</a></li></ul></section></main><footer class="container">Rheinwerk Industrial is fictional. Quantities are simulated pieces. Same-day receipts count; cross-site transfers are excluded.</footer>
 <script id="data" type="application/json">{"cutoff":"2027-01-04","component_allocation":[{"demand_key":"WO-100/1","work_order_id":"WO-100","line_id":"1","assembly_id":"ASSY-DRIVE","site_id":"SITE-A","part_id":"PART-017","need_date":"2027-01-08","priority":1,"required_qty":12,"reserved_qty":0,"on_time_qty":10,"on_time_po_qty":0,"on_time_short_qty":2,"late_qty":2,"recovery_date":"2027-01-22","unresolved_qty":0,"po_sources":"PO-017/1/1 × 2","recommendation":"Expedite"},{"demand_key":"WO-100/1","work_order_id":"WO-100","line_id":"1","assembly_id":"ASSY-DRIVE","site_id":"SITE-A","part_id":"PART-021","need_date":"2027-01-08","priority":1,"required_qty":6,"reserved_qty":2,"on_time_qty":6,"on_time_po_qty":0,"on_time_short_qty":0,"late_qty":0,"recovery_date":"","unresolved_qty":0,"po_sources":"","recommendation":"Monitor"},{"demand_key":"WO-101/1","work_order_id":"WO-101","line_id":"1","assembly_id":"ASSY-SENSOR","site_id":"SITE-A","part_id":"PART-021","need_date":"2027-01-11","priority":1,"required_qty":6,"reserved_qty":0,"on_time_qty":6,"on_time_po_qty":0,"on_time_short_qty":0,"late_qty":0,"recovery_date":"","unresolved_qty":0,"po_sources":"","recommendation":"Monitor"},{"demand_key":"WO-103/1","work_order_id":"WO-103","line_id":"1","assembly_id":"ASSY-SENSOR","site_id":"SITE-A","part_id":"PART-021","need_date":"2027-01-11","priority":2,"required_qty":4,"reserved_qty":0,"on_time_qty":4,"on_time_po_qty":0,"on_time_short_qty":0,"late_qty":0,"recovery_date":"","unresolved_qty":0,"po_sources":"","recommendation":"Monitor"},{"demand_key":"WO-102/1","work_order_id":"WO-102","line_id":"1","assembly_id":"ASSY-FRAME","site_id":"SITE-A","part_id":"PART-021","need_date":"2027-01-14","priority":1,"required_qty":3,"reserved_qty":0,"on_time_qty":3,"on_time_po_qty":0,"on_time_short_qty":0,"late_qty":0,"recovery_date":"","unresolved_qty":0,"po_sources":"","recommendation":"Monitor"},{"demand_key":"WO-102/1","work_order_id":"WO-102","line_id":"1","assembly_id":"ASSY-FRAME","site_id":"SITE-A","part_id":"PART-035","need_date":"2027-01-14","priority":1,"required_qty":9,"reserved_qty":0,"on_time_qty":8,"on_time_po_qty":0,"on_time_short_qty":1,"late_qty":0,"recovery_date":"","unresolved_qty":1,"po_sources":"","recommendation":"Replan"},{"demand_key":"WO-101/1","work_order_id":"WO-101","line_id":"1","assembly_id":"ASSY-SENSOR","site_id":"SITE-A","part_id":"PART-052","need_date":"2027-01-11","priority":1,"required_qty":6,"reserved_qty":0,"on_time_qty":6,"on_time_po_qty":0,"on_time_short_qty":0,"late_qty":0,"recovery_date":"","unresolved_qty":0,"po_sources":"","recommendation":"Monitor"},{"demand_key":"WO-103/1","work_order_id":"WO-103","line_id":"1","assembly_id":"ASSY-SENSOR","site_id":"SITE-A","part_id":"PART-052","need_date":"2027-01-11","priority":2,"required_qty":4,"reserved_qty":0,"on_time_qty":4,"on_time_po_qty":3,"on_time_short_qty":0,"late_qty":0,"recovery_date":"","unresolved_qty":0,"po_sources":"PO-052/1/1 × 3","recommendation":"Monitor"},{"demand_key":"WO-104/1","work_order_id":"WO-104","line_id":"1","assembly_id":"ASSY-DRIVE","site_id":"SITE-B","part_id":"PART-017","need_date":"2027-01-12","priority":1,"required_qty":6,"reserved_qty":0,"on_time_qty":6,"on_time_po_qty":0,"on_time_short_qty":0,"late_qty":0,"recovery_date":"","unresolved_qty":0,"po_sources":"","recommendation":"Monitor"},{"demand_key":"WO-104/1","work_order_id":"WO-104","line_id":"1","assembly_id":"ASSY-DRIVE","site_id":"SITE-B","part_id":"PART-021","need_date":"2027-01-12","priority":1,"required_qty":3,"reserved_qty":0,"on_time_qty":3,"on_time_po_qty":0,"on_time_short_qty":0,"late_qty":0,"recovery_date":"","unresolved_qty":0,"po_sources":"","recommendation":"Monitor"},{"demand_key":"WO-105/1","work_order_id":"WO-105","line_id":"1","assembly_id":"ASSY-FRAME","site_id":"SITE-B","part_id":"PART-021","need_date":"2027-01-15","priority":1,"required_qty":2,"reserved_qty":0,"on_time_qty":2,"on_time_po_qty":0,"on_time_short_qty":0,"late_qty":0,"recovery_date":"","unresolved_qty":0,"po_sources":"","recommendation":"Monitor"},{"demand_key":"WO-106/1","work_order_id":"WO-106","line_id":"1","assembly_id":"ASSY-SENSOR","site_id":"SITE-B","part_id":"PART-021","need_date":"2027-01-20","priority":2,"required_qty":2,"reserved_qty":0,"on_time_qty":2,"on_time_po_qty":0,"on_time_short_qty":0,"late_qty":0,"recovery_date":"","unresolved_qty":0,"po_sources":"","recommendation":"Monitor"},{"demand_key":"WO-105/1","work_order_id":"WO-105","line_id":"1","assembly_id":"ASSY-FRAME","site_id":"SITE-B","part_id":"PART-035","need_date":"2027-01-15","priority":1,"required_qty":6,"reserved_qty":0,"on_time_qty":6,"on_time_po_qty":0,"on_time_short_qty":0,"late_qty":0,"recovery_date":"","unresolved_qty":0,"po_sources":"","recommendation":"Monitor"},{"demand_key":"WO-106/1","work_order_id":"WO-106","line_id":"1","assembly_id":"ASSY-SENSOR","site_id":"SITE-B","part_id":"PART-052","need_date":"2027-01-20","priority":2,"required_qty":2,"reserved_qty":0,"on_time_qty":2,"on_time_po_qty":0,"on_time_short_qty":0,"late_qty":0,"recovery_date":"","unresolved_qty":0,"po_sources":"","recommendation":"Monitor"}],"site_part_daily_balance":[{"date":"2027-01-04","site_id":"SITE-A","part_id":"PART-017","opening_free_qty":10,"receipt_qty":0,"allocated_shared_qty":0,"closing_free_qty":10,"overdue_qty":0,"safety_stock_qty":3,"below_safety_stock":0},{"date":"2027-01-08","site_id":"SITE-A","part_id":"PART-017","opening_free_qty":10,"receipt_qty":0,"allocated_shared_qty":10,"closing_free_qty":0,"overdue_qty":2,"safety_stock_qty":3,"below_safety_stock":1},{"date":"2027-01-22","site_id":"SITE-A","part_id":"PART-017","opening_free_qty":0,"receipt_qty":3,"allocated_shared_qty":2,"closing_free_qty":1,"overdue_qty":0,"safety_stock_qty":3,"below_safety_stock":1},{"date":"2027-01-04","site_id":"SITE-A","part_id":"PART-021","opening_free_qty":17,"receipt_qty":0,"allocated_shared_qty":0,"closing_free_qty":17,"overdue_qty":0,"safety_stock_qty":5,"below_safety_stock":0},{"date":"2027-01-08","site_id":"SITE-A","part_id":"PART-021","opening_free_qty":17,"receipt_qty":0,"allocated_shared_qty":4,"closing_free_qty":13,"overdue_qty":0,"safety_stock_qty":5,"below_safety_stock":0},{"date":"2027-01-10","site_id":"SITE-A","part_id":"PART-021","opening_free_qty":13,"receipt_qty":5,"allocated_shared_qty":0,"closing_free_qty":18,"overdue_qty":0,"safety_stock_qty":5,"below_safety_stock":0},{"date":"2027-01-11","site_id":"SITE-A","part_id":"PART-021","opening_free_qty":18,"receipt_qty":0,"allocated_shared_qty":10,"closing_free_qty":8,"overdue_qty":0,"safety_stock_qty":5,"below_safety_stock":0},{"date":"2027-01-14","site_id":"SITE-A","part_id":"PART-021","opening_free_qty":8,"receipt_qty":0,"allocated_shared_qty":3,"closing_free_qty":5,"overdue_qty":0,"safety_stock_qty":5,"below_safety_stock":0},{"date":"2027-01-04","site_id":"SITE-A","part_id":"PART-035","opening_free_qty":8,"receipt_qty":0,"allocated_shared_qty":0,"closing_free_qty":8,"overdue_qty":0,"safety_stock_qty":3,"below_safety_stock":0},{"date":"2027-01-14","site_id":"SITE-A","part_id":"PART-035","opening_free_qty":8,"receipt_qty":0,"allocated_shared_qty":8,"closing_free_qty":0,"overdue_qty":1,"safety_stock_qty":3,"below_safety_stock":1},{"date":"2027-01-04","site_id":"SITE-A","part_id":"PART-052","opening_free_qty":7,"receipt_qty":0,"allocated_shared_qty":0,"closing_free_qty":7,"overdue_qty":0,"safety_stock_qty":2,"below_safety_stock":0},{"date":"2027-01-11","site_id":"SITE-A","part_id":"PART-052","opening_free_qty":7,"receipt_qty":3,"allocated_shared_qty":10,"closing_free_qty":0,"overdue_qty":0,"safety_stock_qty":2,"below_safety_stock":1},{"date":"2027-01-04","site_id":"SITE-B","part_id":"PART-017","opening_free_qty":8,"receipt_qty":0,"allocated_shared_qty":0,"closing_free_qty":8,"overdue_qty":0,"safety_stock_qty":2,"below_safety_stock":0},{"date":"2027-01-12","site_id":"SITE-B","part_id":"PART-017","opening_free_qty":8,"receipt_qty":0,"allocated_shared_qty":6,"closing_free_qty":2,"overdue_qty":0,"safety_stock_qty":2,"below_safety_stock":0},{"date":"2027-01-04","site_id":"SITE-B","part_id":"PART-021","opening_free_qty":12,"receipt_qty":0,"allocated_shared_qty":0,"closing_free_qty":12,"overdue_qty":0,"safety_stock_qty":3,"below_safety_stock":0},{"date":"2027-01-12","site_id":"SITE-B","part_id":"PART-021","opening_free_qty":12,"receipt_qty":0,"allocated_shared_qty":3,"closing_free_qty":9,"overdue_qty":0,"safety_stock_qty":3,"below_safety_stock":0},{"date":"2027-01-15","site_id":"SITE-B","part_id":"PART-021","opening_free_qty":9,"receipt_qty":0,"allocated_shared_qty":2,"closing_free_qty":7,"overdue_qty":0,"safety_stock_qty":3,"below_safety_stock":0},{"date":"2027-01-20","site_id":"SITE-B","part_id":"PART-021","opening_free_qty":7,"receipt_qty":0,"allocated_shared_qty":2,"closing_free_qty":5,"overdue_qty":0,"safety_stock_qty":3,"below_safety_stock":0},{"date":"2027-01-04","site_id":"SITE-B","part_id":"PART-035","opening_free_qty":8,"receipt_qty":0,"allocated_shared_qty":0,"closing_free_qty":8,"overdue_qty":0,"safety_stock_qty":3,"below_safety_stock":0},{"date":"2027-01-15","site_id":"SITE-B","part_id":"PART-035","opening_free_qty":8,"receipt_qty":0,"allocated_shared_qty":6,"closing_free_qty":2,"overdue_qty":0,"safety_stock_qty":3,"below_safety_stock":1},{"date":"2027-01-04","site_id":"SITE-B","part_id":"PART-052","opening_free_qty":4,"receipt_qty":0,"allocated_shared_qty":0,"closing_free_qty":4,"overdue_qty":0,"safety_stock_qty":1,"below_safety_stock":0},{"date":"2027-01-20","site_id":"SITE-B","part_id":"PART-052","opening_free_qty":4,"receipt_qty":0,"allocated_shared_qty":2,"closing_free_qty":2,"overdue_qty":0,"safety_stock_qty":1,"below_safety_stock":0}],"assembly_risk":[{"demand_key":"WO-100/1","work_order_id":"WO-100","line_id":"1","assembly_id":"ASSY-DRIVE","site_id":"SITE-A","need_date":"2027-01-08","component_count":2,"short_component_count":1,"unresolved_component_count":0,"complete_recovery_date":"2027-01-22","recommendation":"Expedite"},{"demand_key":"WO-101/1","work_order_id":"WO-101","line_id":"1","assembly_id":"ASSY-SENSOR","site_id":"SITE-A","need_date":"2027-01-11","component_count":2,"short_component_count":0,"unresolved_component_count":0,"complete_recovery_date":"","recommendation":"Monitor"},{"demand_key":"WO-102/1","work_order_id":"WO-102","line_id":"1","assembly_id":"ASSY-FRAME","site_id":"SITE-A","need_date":"2027-01-14","component_count":2,"short_component_count":1,"unresolved_component_count":1,"complete_recovery_date":"","recommendation":"Replan"},{"demand_key":"WO-103/1","work_order_id":"WO-103","line_id":"1","assembly_id":"ASSY-SENSOR","site_id":"SITE-A","need_date":"2027-01-11","component_count":2,"short_component_count":0,"unresolved_component_count":0,"complete_recovery_date":"","recommendation":"Monitor"},{"demand_key":"WO-104/1","work_order_id":"WO-104","line_id":"1","assembly_id":"ASSY-DRIVE","site_id":"SITE-B","need_date":"2027-01-12","component_count":2,"short_component_count":0,"unresolved_component_count":0,"complete_recovery_date":"","recommendation":"Monitor"},{"demand_key":"WO-105/1","work_order_id":"WO-105","line_id":"1","assembly_id":"ASSY-FRAME","site_id":"SITE-B","need_date":"2027-01-15","component_count":2,"short_component_count":0,"unresolved_component_count":0,"complete_recovery_date":"","recommendation":"Monitor"},{"demand_key":"WO-106/1","work_order_id":"WO-106","line_id":"1","assembly_id":"ASSY-SENSOR","site_id":"SITE-B","need_date":"2027-01-20","component_count":2,"short_component_count":0,"unresolved_component_count":0,"complete_recovery_date":"","recommendation":"Monitor"}],"exceptions":[{"source":"po_schedule","record_id":"PO-035/1/1","reason":"PO status is not eligible"},{"source":"po_schedule","record_id":"PO-053/1/1","reason":"Missing confirmed ETA"}]}</script>
 <script>
@@ -53,6 +77,12 @@ const d=JSON.parse(document.getElementById("data").textContent), $=id=>document.
 const fields=['site','part','action','from','to'];
 const fmt=new Intl.NumberFormat("en");
 const components=d.component_allocation;
+const allByOrder=new Map();
+for(const row of components){
+ if(!allByOrder.has(row.demand_key))allByOrder.set(row.demand_key,[]);
+ allByOrder.get(row.demand_key).push(row);
+}
+const assemblyOrder=[...d.assembly_risk].sort((a,b)=>a.need_date.localeCompare(b.need_date)||a.demand_key.localeCompare(b.demand_key));
 const blocker=components.find(r=>r.part_id==="PART-017"&&r.site_id==="SITE-A"&&r.on_time_short_qty);
 if(blocker) $("hero-text").textContent = blocker.demand_key+" misses "+blocker.on_time_short_qty+" drive couplings on "+blocker.need_date+". Ask whether "+(blocker.po_sources.split(' × ')[0]||"alternate supply")+" can move before committing the installation.";
 function append(parent,tag,value,cls){const node=document.createElement(tag);if (value!==undefined) node.textContent=value;if(cls)node.className=cls;parent.append(node);return node}
@@ -68,54 +98,108 @@ function ledger(part,site){
  }
  for(const b of $('components').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.textContent===part));
 }
-function detail(rows, moveFocus){
+function detail(rows, moveFocus, selectedPart){
  const first=rows[0];$('detail').hidden=false;$('detail-title').textContent='Component trace · '+first.demand_key;
+ $('detail-scope').textContent='All components in this assembly. '
+  +(selectedPart?'Selected part '+selectedPart+' is initially shown in the ledger. ':'')
+  +'Choose any part to see its stock ledger. PO references show the quantities that were actually allocated.';
  $('components').replaceChildren();
  for(const r of rows){
   const tr=append($('components'),'tr');button(append(tr,'td'),r.part_id,()=>ledger(r.part_id,r.site_id));
   cells(tr,[r.required_qty,r.reserved_qty,r.on_time_qty,r.on_time_short_qty,r.late_qty,r.unresolved_qty,r.po_sources||'None']);
  }
- const target=rows.find(r=>r.on_time_short_qty)||first;ledger(target.part_id,first.site_id);
+ const target=rows.find(r=>r.part_id===selectedPart)||rows.find(r=>r.on_time_short_qty)||first;ledger(target.part_id,first.site_id);
  if(moveFocus)$('detail-title').focus();
 }
+function setDateError(invalid){
+ const message=invalid?'Need from must be on or before Need through.':'';
+ const error=$('date-error');
+ if(invalid){error.hidden=false;error.textContent=message;}
+ else{error.hidden=true;error.textContent='';}
+ for(const id of ['from','to']){
+  const input=$(id);
+  if(invalid){
+   input.setAttribute('aria-invalid','true');
+   input.setAttribute('aria-describedby','date-error');
+  }else{
+   input.removeAttribute('aria-invalid');
+   input.removeAttribute('aria-describedby');
+  }
+  input.setCustomValidity(message);
+ }
+}
 function render(){
- let chosen=[];
  const [site,part,action,from,to]=fields.map(id=>$(id).value);
- const visible=components.filter(r=>(!site||r.site_id===site)&&(!part||r.part_id===part)&&(!from||r.need_date>=from)&&(!to||r.need_date<=to));
- const groups=new Map();
- for(const r of visible){if(!groups.has(r.demand_key))groups.set(r.demand_key,[]);groups.get(r.demand_key).push(r)}
+ const reversed=Boolean(from&&to&&from>to);
+ setDateError(reversed);
  $('assemblies').replaceChildren();$('bars').replaceChildren();$('detail').hidden=true;
- const points=new Map();let atRisk=0;
- for(const rows of [...groups.values()].sort((a,b)=>a[0].need_date.localeCompare(b[0].need_date)||a[0].demand_key.localeCompare(b[0].demand_key))){
-  const first=rows[0], late=rows.filter(r=>r.on_time_short_qty), unfilled=rows.some(r=>r.unresolved_qty);
-  const rec=unfilled?'Replan':late.length?'Expedite':'Monitor';
-  if(action&&rec!==action)continue;
-  if(late.length)atRisk+=1;
-  chosen.push(...rows);
-  for(const r of late){const key=r.site_id+' · '+r.part_id;points.set(key,(points.get(key)||0)+r.on_time_short_qty)}
+ $('part-status-heading').hidden=!part;
+ $('part-status-heading').textContent=part?part+' status':'Selected part';
+ $('short-scope').textContent=part?'Pieces of '+part+' only':'Pieces across matching requirements';
+ $('po-scope').textContent=part?'Share of '+part+' demand units only':'Share of matching demand units';
+ $('chart-scope').textContent=part?'Showing '+part+' only. Other components can still put the assembly at risk.':'Short pieces on their need date by component and site.';
+ const snapshot='Snapshot '+d.cutoff+' · ';
+ if(reversed){
+  for(const id of ['risk','short','po','exceptions-count'])$(id).textContent='–';
+  $('scope').textContent=snapshot+'Fix the date range to view results.';
+  append($('bars'),'li','Fix the date range to view shortages.');
+  empty('assemblies',part?8:7,'Fix the date range to view assembly readiness.');
+  return;
+ }
+ const list=assemblyOrder.filter(r=>(!site||r.site_id===site)
+   &&(!from||r.need_date>=from)&&(!to||r.need_date<=to)&&(!action||r.recommendation===action)
+   &&(!part||allByOrder.get(r.demand_key)?.some(c=>c.part_id===part)));
+ const chosen=[], points=new Map();
+ let atRisk=0;
+ for(const assembly of list){
+  const allRows=allByOrder.get(assembly.demand_key);
+  const scopeRows=part?allRows.filter(r=>r.part_id===part):allRows;
+  if(assembly.short_component_count)atRisk+=1;
+  chosen.push(...scopeRows);
+  for(const r of scopeRows){
+   if(!r.on_time_short_qty)continue;
+   const key=r.site_id+' · '+r.part_id;
+   points.set(key,(points.get(key)||0)+r.on_time_short_qty);
+  }
   const tr=append($('assemblies'),'tr');
-  button(append(tr,'td'),first.demand_key,()=>detail(rows,true)).setAttribute("aria-label","Inspect "+first.demand_key);
-  cells(tr,[first.assembly_id,first.site_id,first.need_date,late.length,unfilled?'Unresolved':late.length?late.map(r=>r.recovery_date).sort().at(-1):'Not needed']);
-  append(append(tr,'td'),'span',rec,'badge '+rec);
+  button(append(tr,'td'),assembly.demand_key,()=>detail(allRows,true,part)).setAttribute("aria-label","Inspect "+assembly.demand_key);
+  const recovery=assembly.unresolved_component_count?'Unresolved':assembly.complete_recovery_date||'Not needed';
+  cells(tr,[assembly.assembly_id,assembly.site_id,assembly.need_date,assembly.short_component_count,recovery]);
+  append(append(tr,'td'),'span',assembly.recommendation,'badge '+assembly.recommendation);
+  if(part){
+   const selected=scopeRows[0];
+   const status=selected.on_time_short_qty?fmt.format(selected.on_time_short_qty)+' short':'On time';
+   cells(tr,[status]);
+  }
  }
  const score=[...points].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
  for(const [key,value] of score){
   const row=append($('bars'),'li',undefined,'barrow');append(row,'span',key);
   const track=append(row,'div',undefined,'track');track.setAttribute('aria-hidden','true');append(track,'div',undefined,'bar').style.width=value/score[0][1]*100+'%';append(row,'strong',fmt.format(value));
  }
- if(!score.length)append($('bars'),'li','No shortages for selected demand.');
- if(!chosen.length)empty('assemblies',7,'No matching demand.');
- $('scope').textContent='Snapshot '+d.cutoff+' · '+chosen.length+' component requirements shown'+(from&&to&&from>to?' · start date must precede end date':'');
- const sum=key=>chosen.reduce((total,row)=>total+row[key],0);
- $('risk').textContent=fmt.format(atRisk);$('short').textContent=fmt.format(sum('on_time_short_qty'));
- $('po').textContent=chosen.length?(100*sum('on_time_po_qty')/sum('required_qty')).toFixed(1)+'%':'N/A';
  $('exceptions-count').textContent=d.exceptions.length;
+ if(!list.length){
+  for(const id of ['risk','short','po'])$(id).textContent='–';
+  $('scope').textContent=snapshot+'No demand matches these filters.';
+  append($('bars'),'li','No matching demand to assess.');
+  empty('assemblies',part?8:7,'No matching demand.');
+  return;
+ }
+ if(!score.length)append($('bars'),'li',part?'No shortages for '+part+' in this selection.':'No shortages for selected demand.');
+ $('scope').textContent=snapshot+list.length+' matching work-order '+(list.length===1?'line':'lines')+' · '+chosen.length+' component '+(chosen.length===1?'requirement':'requirements')+' shown'+(part?' for '+part:'')+'.';
+ const sum=key=>chosen.reduce((total,row)=>total+row[key],0);
+ $('risk').textContent=fmt.format(atRisk);
+ $('short').textContent=fmt.format(sum('on_time_short_qty'));
+ const units=sum('required_qty');
+ $('po').textContent=units?(100*sum('on_time_po_qty')/units).toFixed(1)+'%':'–';
 }
 for(const r of d.exceptions)cells(append($('exceptions'),'tr'),[r.source,r.record_id,r.reason]);
 if(!d.exceptions.length)empty('exceptions',3,'No exceptions.');
 for(const field of fields)$(field).addEventListener('change',render);
 $('reset').addEventListener('click',()=>{for(const field of fields)$(field).value='';render()});
 render();
-if(blocker)detail(components.filter(r=>r.demand_key===blocker.demand_key),false);
+if(blocker)detail(allByOrder.get(blocker.demand_key),false,'');
+$('interactive').hidden=false;
+$('static-summary').hidden=true;
 </script>
 </body></html>

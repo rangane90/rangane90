@@ -54,3 +54,5 @@ function render(key) {
 }
 select.addEventListener("change", () => render(select.value));
 render(select.value);
+document.querySelectorAll('[data-workforce-controls]').forEach(node => { node.hidden = false; });
+document.getElementById('workforce-fallback').hidden = true;

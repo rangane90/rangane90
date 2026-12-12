@@ -1,20 +1,21 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-demo="backlog">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Interactive order snapshot comparison and planner queue. A synthetic operations analytics case by Amit Rangane.">
   <meta name="theme-color" content="#111f2d">
-  <title>Order Backlog Review | Amit Rangane</title>
-  <link rel="stylesheet" href="style.css">
+  <title>Order Backlog Review | Amit Rangane</title><script src="../portfolio-assets/demo-theme.js?v=audit-1"></script>
+  <link rel="stylesheet" href="style.css?v=audit-1">
   <script defer src="data.js"></script>
-  <script defer src="app.js"></script>
+  <script defer src="app.js?v=audit-1"></script>
+<link rel="stylesheet" href="../portfolio-assets/demo-theme.css?v=audit-1">
 </head>
 <body>
   <a class="skip" href="#queue">Skip to order lines</a>
   <header class="mast">
     <div class="wrap">
-      <nav aria-label="Portfolio links"><a href="../">← All demos</a><a href="https://github.com/rangane90/order-backlog-pipeline">View source ↗</a></nav>
+      <nav aria-label="Portfolio links"><a href="../#work">← All demos</a><a href="https://github.com/rangane90/order-backlog-pipeline">View source ↗</a></nav>
       <p class="overline"><span>03</span> OPERATIONS ANALYTICS <i></i> RHEINWERK INDUSTRIAL</p>
       <h1>Weekly backlog review</h1>
       <p class="intro">What moved, which orders need action, and can the planner trust the comparison?</p>
@@ -30,8 +31,9 @@
     <section class="feature" aria-labelledby="trace">
       <div>
         <p class="eyebrow">01 / SUPPLIER TRACE</p>
-        <h2 id="trace">A late PO puts 12 units at risk</h2>
+        <h2 id="trace">12 units open. 2 short on the need date.</h2>
         <p><strong>SO-017 · SITE-A · PART-017 · PO-017 line 1</strong></p>
+        <p>The sales order has <strong>12 open units</strong>. Inventory shows 10 were available on 8 Jan, leaving <strong>2 units short</strong>. <a href="../inventory/">See the inventory allocation</a>.</p>
         <p>Procurement should confirm the revised ETA before planning an expedite or resetting the customer commitment.</p>
       </div>
       <div class="trace">
@@ -40,11 +42,13 @@
         <div><small>REVISED PLAN</small><span>22 Jan</span></div>
         <strong>+14 days</strong>
       </div>
-      <a class="link-button" id="trace-link" href="#queue">Find SO-017 in the queue →</a>
+      <a class="link-button" id="trace-link" href="#queue" hidden>Find SO-017 in the queue →</a>
     </section>
     <section class="queue" id="queue" aria-labelledby="queue-title">
       <p class="eyebrow">02 / PLANNER WORKBENCH</p>
       <div class="section-title"><h2 id="queue-title">Explore the order lines</h2><a href="planner_exceptions.csv" download>Download exceptions CSV ↓</a></div>
+      <p class="count" id="queue-fallback">Interactive filters are unavailable. <a href="weekly_changes.csv" download>Download all weekly changes</a> to review the order lines.</p>
+      <div id="interactive-queue" hidden>
       <div class="filters">
         <label>View<select id="view"><option value="queue">Planner exceptions</option><option value="all">All weekly changes</option></select></label>
         <label>Transition<select id="transition"><option value="">All transitions</option></select></label>
@@ -59,7 +63,7 @@
         </table>
       </div>
       <article id="detail" class="detail" tabindex="-1" hidden></article>
-      <noscript><p>Interactive filtering requires JavaScript. <a href="weekly_changes.csv" download>Download all weekly changes</a>.</p></noscript>
+      </div>
     </section>
     <section class="audit" aria-labelledby="audit-title">
       <div><p class="eyebrow">03 / QUALITY GATE</p><h2 id="audit-title">Can we trust the comparison?</h2>

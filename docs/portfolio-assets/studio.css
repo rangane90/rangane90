@@ -17,3 +17,21 @@ details.jump{display:none}.drawer{position:fixed;inset:0 0 0 auto;margin:0;paddi
 @media(max-width:460px){.grid{grid-template-columns:1fr}.lead .actions{margin-top:25px}.hero h1{font-size:clamp(2.65rem,10vw,3.95rem)}.lede{margin-top:23px}.bench{gap:15px}.terminal pre{min-height:215px}.end .frame{flex-direction:column;gap:8px}.card img{aspect-ratio:1.8}}
 @media(prefers-reduced-motion:reduce){*,*::after,*::before{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 .bench>*{min-width:0}
+
+/* Portfolio audit fixes */
+a.card{text-decoration:none;color:var(--ink)}
+#empty{margin-top:16px}
+#empty p{margin:0 0 10px;color:var(--text)}
+.menu-panel a[aria-current=location]{background:var(--tint);font-weight:750;border-radius:8px}
+@media(min-width:741px) and (max-width:980px){
+  .nav a{font-size:.80rem;padding-inline:8px}
+}
+@media(max-width:960px){
+  .bar .nav{display:none}
+  .bar .jump{display:block;position:relative}
+  .bar .bar-inner>.filled{display:none}
+  .jump summary{list-style:none;min-height:44px;display:grid;place-items:center;padding:0 10px;border:1px solid var(--border);border-radius:99px;font-size:.83rem;font-weight:700;cursor:pointer}
+  .jump summary::-webkit-details-marker{display:none}
+  .menu-panel{position:absolute;top:52px;right:0;width:min(190px,calc(100vw - 32px));padding:6px;background:var(--paper);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow);display:grid;z-index:5}
+  .menu-panel a{font-size:.86rem;text-decoration:none;padding:10px 12px;min-height:44px;display:flex;align-items:center}
+}

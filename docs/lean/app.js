@@ -36,3 +36,5 @@ scenario.addEventListener("change", renderScenario);
 shift.addEventListener("change", renderShifts);
 renderScenario();
 renderShifts();
+document.querySelectorAll('[data-lean-controls]').forEach(node => { node.hidden = false; });
+document.getElementById('lean-fallback').hidden = true;

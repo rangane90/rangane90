@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-demo="workforce">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Compare warehouse staffing, absence, and overtime scenarios using a reproducible synthetic case study by Amit Rangane.">
-<title>Warehouse Workforce Planning | Amit Rangane</title>
+<title>Warehouse Workforce Planning | Amit Rangane</title><script src="../portfolio-assets/demo-theme.js?v=audit-1"></script>
 <style>
 :root{color-scheme:light;--ink:#30231e;--muted:#604a3f;--cream:#f8efe3;--line:#dcccbc;--copper:#84432e;--paper:#fffaf4;--teal:#21594f}
 *{box-sizing:border-box}body{margin:0;background:#fdf8f3;color:var(--ink);font:16px/1.5 system-ui,sans-serif}.wrap{width:min(calc(100% - 32px),1040px);margin:auto}nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 0}
@@ -21,11 +21,12 @@ h1{font-size:clamp(2rem,6.8vw,4rem);line-height:1.04;letter-spacing:-.06em;margi
 @media(max-width:390px){.wrap{width:calc(100% - 24px)}.selector select{width:100%}.selector>div{width:100%}.day{padding:7px}}
 </style>
 <script defer src="evidence.js"></script>
-<script defer src="demo.js"></script>
+<script defer src="demo.js?v=audit-1"></script>
+<link rel="stylesheet" href="../portfolio-assets/demo-theme.css?v=audit-1">
 </head>
 <body>
 <div class="wrap">
-<nav aria-label="Portfolio"><a href="../">← Portfolio demos</a><a href="https://github.com/rangane90/warehouse-workforce-planning">Source on GitHub ↗</a></nav>
+<nav aria-label="Portfolio"><a href="../#work">← Portfolio demos</a><a href="https://github.com/rangane90/warehouse-workforce-planning">Source on GitHub ↗</a></nav>
 <main>
 <header class="hero">
 <span class="eyebrow">Warehouse operations / Rheinwerk Industrial</span>
@@ -33,7 +34,7 @@ h1{font-size:clamp(2rem,6.8vw,4rem);line-height:1.04;letter-spacing:-.06em;margi
 <p>Try a staffing change, an absence, or a demand spike. Compare backlog and labor cost across one fictional week.</p>
 </header>
 <section class="panel" aria-labelledby="model-title">
-<div class="selector"><h2 id="model-title">Scenario comparison</h2><div><label for="scenario">Staffing and workload</label>
+<div class="selector"><h2 id="model-title">Scenario comparison</h2><div data-workforce-controls hidden><label for="scenario">Staffing and workload</label>
 <select id="scenario">
 <option value="baseline">Baseline</option>
 <option value="flex_am">Wednesday flex worker</option>
@@ -46,13 +47,13 @@ h1{font-size:clamp(2rem,6.8vw,4rem);line-height:1.04;letter-spacing:-.06em;margi
 <dl class="metrics"><div><dt>Worst shift backlog</dt><dd id="worst">90</dd></div><div><dt>Friday-end backlog</dt><dd id="final">0</dd></div><div><dt>Overtime hours</dt><dd id="overtime">0</dd></div><div><dt>Modeled labor</dt><dd id="cost">€5,040</dd></div></dl>
 <p class="decision" id="decision">The team clears the week, but Wednesday AM leaves 90 lines for the next shift.</p>
 </div>
-<noscript><p>Interactive switching requires JavaScript. <a href="shift_heatmap.svg">View all scenarios in the static scorecard</a>.</p></noscript>
+<p id="workforce-fallback">Baseline shown. <a href="shift_heatmap.svg">View all scenarios in the static scorecard</a>.</p>
 </section>
-<section class="panel" aria-labelledby="carry-title">
+<section class="panel" data-workforce-controls hidden aria-labelledby="carry-title">
 <h2 id="carry-title">Lines left at each shift end</h2><p class="caption">SITE-A · Jan 4–8, 2027 · Europe/Berlin local dates. Bars share the same 0–1,000 line scale.</p>
 <div class="chart" id="chart"></div>
 </section>
-<section class="panel" aria-labelledby="reconcile-title">
+<section class="panel" data-workforce-controls hidden aria-labelledby="reconcile-title">
 <h2 id="reconcile-title">Reconcile the shift</h2><p class="caption">New lines plus carry-in, less completed lines, equals carry-out to the next shift.</p>
 <div class="scroll" tabindex="0" role="region" aria-label="Shift reconciliation table; scroll horizontally if needed"><table aria-label="Selected scenario shift totals"><thead><tr><th scope="col">Shift</th><th scope="col">Staff</th><th scope="col">New</th><th scope="col">Carry-in</th><th scope="col">Completed</th><th scope="col">Carry-out</th></tr></thead><tbody id="rows"></tbody></table></div>
 </section>
