@@ -1,14 +1,18 @@
-# Amit Vasant Rangane
+![Amit Vasant Rangane | Operations Analytics & Project Controls | Berlin, Germany](assets/profile-banner-mono.svg)
 
 **[Live portfolio](https://rangane90.github.io/rangane90/)** · [LinkedIn](https://www.linkedin.com/in/amit-rangane/) · Berlin, Germany
 
-**Operations Analytics & Project Controls** · Power BI, SQL & Python
-
 I build dashboards and data pipelines that help teams see what’s short, what’s late, and what to do next. I work in Service Data & Reporting at GE Vernova while pursuing an MSc in Data Science.
+
+![Core tools: Power BI, SQL, Python, and SAP](assets/profile-skills-mono.svg)
 
 > **Work highlight:** Cut one internal Power BI refresh from **over 25 minutes to under 10 minutes**.
 
 ## Pick a demo
+
+<a href="https://rangane90.github.io/rangane90/inventory/"><img src="assets/profile-card-inventory.svg" width="255" alt="Inventory Shortage Risk demo"></a>
+<a href="https://rangane90.github.io/rangane90/project-controls/"><img src="assets/profile-card-controls.svg" width="255" alt="Industrial Project Controls demo"></a>
+<a href="https://rangane90.github.io/rangane90/backlog/"><img src="assets/profile-card-data.svg" width="255" alt="Order Backlog Data Pipeline demo"></a>
 
 - **BI & inventory:** [Inventory Shortage Risk](https://rangane90.github.io/rangane90/inventory/) shows which components miss their need date and why.
 - **Planning & project controls:** [Industrial Project Controls](https://rangane90.github.io/rangane90/project-controls/) compares schedule recovery options and their costs.
@@ -18,7 +22,7 @@ I build dashboards and data pipelines that help teams see what’s short, what�
 
 ## One late part, three decisions
 
-![Fictional case PO-017: a 14-day supplier delay leaves two units short and puts commissioning three workdays behind.](assets/po-017-trace.svg)
+![Fictional case PO-017: a 14-day supplier delay leaves two units short and puts commissioning three workdays behind.](assets/profile-po-017-mono.svg)
 
 **[Inventory Shortage Risk → Live demo](https://rangane90.github.io/rangane90/inventory/)** · [Source & Power BI project](https://github.com/rangane90/inventory-shortage-risk)  
 Find the two units that miss their need date and trace them to the late receipt. The companion Power BI project was opened and refreshed in Power BI Desktop for Windows.
