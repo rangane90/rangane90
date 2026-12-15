@@ -22,7 +22,8 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,t
 @media(max-width:370px){.hero,.wrap main,main{padding-inline:.65rem}.results{grid-template-columns:1fr}.controls{align-items:flex-start}}
 </style>
 <link rel="stylesheet" href="../../portfolio-assets/case-shell.css?v=2">
-<script src="../../portfolio-assets/case-shell.js?v=1"></script>
+<script src="../../portfolio-assets/case-shell.js?v=2"></script>
+<link rel="canonical" href="https://rangane90.github.io/rangane90/workforce/warehouse-case/"><meta property="og:type" content="website"><meta property="og:title" content="Warehouse Workforce Planning | Shared real-data case"><meta property="og:description" content="Compare planned picking workload and a capacity scenario using a public footwear warehouse dataset."><meta property="og:url" content="https://rangane90.github.io/rangane90/workforce/warehouse-case/"><meta property="og:image" content="https://rangane90.github.io/rangane90/portfolio-assets/workforce.webp"><meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 <header class="pf-case-bar"><div class="pf-case-frame pf-case-bar-inner">
@@ -52,7 +53,7 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,t
 <p class="formnote" id="lookup-note" role="status"></p>
 </section>
 <section class="surface" id="details" aria-labelledby="heading" hidden>
-<div class="wave-head"><h2 id="heading">Wave</h2><a id="lean" href="https://rangane90.github.io/rangane90/lean/warehouse-case/">Open this wave in the Lean case</a></div>
+<div class="wave-head"><h2 id="heading">Wave</h2><a id="lean" href="../../lean/warehouse-case/">Open this wave in the Lean case</a></div>
 <p class="wave-meta muted" id="meta"></p>
 <p id="observations" class="muted"></p>
 <div id="model-controls" class="controls"><div><label for="pace">Assumed units per operator-hour</label><input id="pace" type="number" min="1" max="600" step="1" value="60" aria-describedby="pace-help"></div></div>
@@ -79,7 +80,7 @@ const fmt=new Intl.NumberFormat('en'), decimal=new Intl.NumberFormat('en',{maxim
 const n=v=>fmt.format(v);
 const elem=(tag,text,klass)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(klass)e.className=klass;return e};
 const label=id=>'OP-'+String(id).padStart(3,'0');
-const lean='https://rangane90.github.io/rangane90/lean/warehouse-case/';
+const lean='../../lean/warehouse-case/';
 let current;
 function balanced(list){
  const ranked=[...list].sort((a,b)=>b[1]-a[1]||a[0]-b[0]), quantity=ranked.reduce((sum,r)=>sum+r[1],0);

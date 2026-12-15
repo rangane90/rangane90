@@ -1,6 +1,6 @@
 # Operations analytics portfolio
 
-These six independently runnable case studies model decisions about stock, schedule, cost, data quality and staffing. The five operations cases use a fictional manufacturer, Rheinwerk Industrial. The electricity case uses attributed public SMARD data and is independent of the operations examples.
+These six independently runnable case studies model decisions about stock, schedule, cost, data quality and staffing. The five local operations snapshots use a fictional manufacturer, Rheinwerk Industrial. For the maintained source and newer published-data companions, use the dedicated repositories and [public-data case index](https://rangane90.github.io/rangane90/#public-cases-title). The electricity case uses attributed public SMARD data and is independent of the operations examples.
 
 ## Follow one late component
 
@@ -17,3 +17,7 @@ These six independently runnable case studies model decisions about stock, sched
 ## Reproduce a case
 
 Clone this repository and open one project directory. Each README specifies its input provenance, Python 3.12 setup, exact test and run commands, and included outputs. No company credentials, Fabric workspace or P6 license are required. Synthetic results are not measured employer outcomes.
+
+### Verify the published site layout locally
+
+Run `npm ci`, `npx playwright install chromium`, and `npm test` from `tests/pages/` in this repository. The suite serves `docs/` at the Pages project prefix and tests viewport sizes, both themes, local links, keyboard controls, interactive evidence and accessibility with axe.

@@ -19,7 +19,7 @@
   }
   sync();
   function connect() {
-    button = document.querySelector('.pf-case-theme');
+    button = document.querySelector('.pf-case-theme, #theme');
     if (!button) return;
     button.addEventListener('click', () => {
       const mode = root.dataset.theme === 'dark' ? 'light' : 'dark';

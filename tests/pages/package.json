@@ -1,0 +1,6 @@
+{
+  "name": "portfolio-pages-checks",
+  "private": true,
+  "scripts": { "test": "node smoke.cjs" },
+  "devDependencies": { "axe-core": "4.11.1", "playwright": "1.61.0" }
+}

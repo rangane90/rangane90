@@ -24,7 +24,8 @@ footer{border-top:1px solid var(--line);padding-top:1rem}
 <link rel="stylesheet" href="dashboard.css">
 <link rel="stylesheet" href="../portfolio-assets/demo-theme.css?v=audit-1">
 <link rel="stylesheet" href="../portfolio-assets/case-shell.css?v=2">
-<script src="../portfolio-assets/case-shell.js?v=1"></script>
+<script src="../portfolio-assets/case-shell.js?v=2"></script>
+<meta name="description" content="Electricity demand forecasting · Interactive portfolio case study by Amit Rangane."><link rel="canonical" href="https://rangane90.github.io/rangane90/forecasting/"><meta property="og:type" content="website"><meta property="og:title" content="Demand Forecasting &amp; Monitoring | Amit Rangane"><meta property="og:description" content="Electricity demand forecasting · Interactive portfolio case study by Amit Rangane."><meta property="og:url" content="https://rangane90.github.io/rangane90/forecasting/"><meta property="og:image" content="https://rangane90.github.io/rangane90/portfolio-assets/forecast.webp"><meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 <a class="pf-case-skip" href="#pf-case-main">Skip to analysis</a>
@@ -48,7 +49,7 @@ footer{border-top:1px solid var(--line);padding-top:1rem}
 <section class="card" aria-labelledby="recommendation"><h2 id="recommendation">Recommendation</h2>
 <p>Use the candidate in a shadow trial and keep the weekly baseline as the fallback. The candidate had higher daily MAE on 81 of the 364 evaluated days. Before operational use, verify data availability in real time and investigate misses by holidays, weather, and unusual load events.</p></section>
 <section aria-labelledby="evidence"><h2 id="evidence">Backtest evidence</h2>
-<figure><a href="backtest.png" aria-label="Open full-size backtest figure"><img width="1705" height="1131" src="backtest.png" alt="Two charts: actual load and both forecasts on 10–16 February 2025, and comparison of mean absolute error across forecast hours 1 through 24."></a>
+<figure><a href="backtest.png" aria-label="Open full-size backtest figure"><img width="1705" height="1131" src="backtest.png" loading="lazy" decoding="async" alt="Two charts: actual load and both forecasts on 10–16 February 2025, and comparison of mean absolute error across forecast hours 1 through 24."></a>
 <figcaption>Chart units are GWh for readability; the exported metrics are MWh. The first chart shows a fixed control week; the second uses all 8,736 common holdout hours. <a href="metrics.csv">Download the metric table</a>.</figcaption></figure>
 <div class="card" id="explorer" hidden>
 <span class="section-label">Holdout explorer</span>

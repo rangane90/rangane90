@@ -32,7 +32,17 @@ Compare a **€1,800 resequence** with a **€4,500 expedite**. In the simulatio
 
 **[Follow the same purchase order in the backlog demo](https://rangane90.github.io/rangane90/backlog/)** to see how the late receipt becomes a planner exception.
 
-<sub>Operations cases use fictional data. The forecasting case uses attributed public German electricity data. No employer data is published.</sub>
+
+## Case studies using public data
+
+The five operations demos use fictional scenarios. Their companion cases use attributed public data, as does electricity forecasting. No employer data is published.
+
+- [Inventory shortage risk](https://rangane90.github.io/rangane90/inventory/real-data/)
+- [Project schedule and cost controls](https://rangane90.github.io/rangane90/project-controls/real-data/)
+- [Backlog data pipeline](https://rangane90.github.io/rangane90/backlog/real-data/)
+- [Warehouse workforce planning](https://rangane90.github.io/rangane90/workforce/warehouse-case/)
+- [Lean order picking](https://rangane90.github.io/rangane90/lean/warehouse-case/)
+- [Electricity demand forecasting](https://rangane90.github.io/rangane90/forecasting/)
 
 **Credential:** AIGPE Certified Six Sigma Green Belt.
 

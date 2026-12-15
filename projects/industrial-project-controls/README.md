@@ -36,7 +36,7 @@ python -m pip install -r requirements-dev.txt
 python -m pytest -q
 ```
 
-Tested with Python 3.12.16 and pytest 8.3.5. CI is configured to run tests and check deterministic reports on Linux and Windows. The reproducible fixtures, schedules, CSVs and charts are included. The offline dashboard was tested in Chromium at desktop and mobile viewport sizes, including keyboard expansion of the activity schedule.
+Tested with Python 3.12.16 and pytest 9.2.0. CI is configured to run tests and check deterministic reports on Linux and Windows. The reproducible fixtures, schedules, CSVs and charts are included. The offline dashboard was tested in Chromium at desktop and mobile viewport sizes, including keyboard expansion of the activity schedule.
 
 ## Method and limits
 
