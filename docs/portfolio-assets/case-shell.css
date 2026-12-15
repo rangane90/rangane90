@@ -79,6 +79,7 @@ html[data-portfolio-page] .pf-case-theme{
   display:grid;place-items:center;flex:none;width:44px;height:44px;margin:0;padding:0;
   border:1px solid var(--pf-border);border-radius:100%;background:transparent;color:var(--pf-ink);cursor:pointer;
 }
+html[data-portfolio-page][data-theme][data-demo] .pf-case-theme[aria-pressed]{background:transparent;color:var(--pf-ink);border-color:var(--pf-border)}
 .pf-case-theme svg{width:19px;height:19px}
 html[data-portfolio-page] :is(main.wrap,main.shell,main.container,body>.wrap,body>main#pf-case-main:not([class])){
   width:var(--pf-frame);max-width:var(--pf-width);margin-inline:auto;padding-inline:0;
