@@ -4,11 +4,19 @@
 
 **Operations Analytics & Project Controls** · Power BI, SQL & Python
 
-I work in Service Data & Reporting at GE Vernova while pursuing an MSc in Data Science. I build dashboards and data pipelines that help teams make decisions about inventory, schedules, cost, and capacity.
+I build dashboards and data pipelines that help teams see what’s short, what’s late, and what to do next. I work in Service Data & Reporting at GE Vernova while pursuing an MSc in Data Science.
 
 > **Work highlight:** Cut one internal Power BI refresh from **over 25 minutes to under 10 minutes**.
 
-## Start here: one late part, three decisions
+## Pick a demo
+
+- **BI & inventory:** [Inventory Shortage Risk](https://rangane90.github.io/rangane90/inventory/) shows which components miss their need date and why.
+- **Planning & project controls:** [Industrial Project Controls](https://rangane90.github.io/rangane90/project-controls/) compares schedule recovery options and their costs.
+- **Data engineering & forecasting:** [Order Backlog Data Pipeline](https://rangane90.github.io/rangane90/backlog/) traces each exception back to its source; [Demand Forecasting & Monitoring](https://rangane90.github.io/rangane90/forecasting/) compares a candidate model against a seasonal baseline.
+
+[Browse all six case studies](https://rangane90.github.io/rangane90/#work), including [Warehouse Workforce Planning](https://rangane90.github.io/rangane90/workforce/) and [Lean Six Sigma Pick-to-Pack](https://rangane90.github.io/rangane90/lean/).
+
+## One late part, three decisions
 
 ![Fictional case PO-017: a 14-day supplier delay leaves two units short and puts commissioning three workdays behind.](assets/po-017-trace.svg)
 
@@ -18,7 +26,7 @@ Find the two units that miss their need date and trace them to the late receipt.
 **[Industrial Project Controls → Live demo](https://rangane90.github.io/rangane90/project-controls/)** · [Source](https://github.com/rangane90/industrial-project-controls)  
 Compare a **€1,800 resequence** with a **€4,500 expedite**. In the simulation, both recover three workdays.
 
-**[Follow the same purchase order in the backlog demo](https://rangane90.github.io/rangane90/backlog/)** or **[browse all six case studies](https://rangane90.github.io/rangane90/#work)**.
+**[Follow the same purchase order in the backlog demo](https://rangane90.github.io/rangane90/backlog/)** to see how the late receipt becomes a planner exception.
 
 <sub>Operations cases use fictional data. The forecasting case uses attributed public German electricity data. No employer data is published.</sub>
 
