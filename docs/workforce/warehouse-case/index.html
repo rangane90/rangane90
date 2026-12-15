@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warehouse Workforce Planning | Shared real-data case</title>
+<meta name="description" content="Compare planned picking workload and a capacity scenario using a public footwear warehouse dataset.">
+<style>
+:root{color-scheme:light dark;--bg:#edf3f2;--panel:#fff;--line:#c5d3d0;--fg:#152721;--muted:#465b54;--accent:#004c3b;--green:#066750;--alt:#406579;--hero:#07372e;--hero-ink:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#111a19;--panel:#1a2522;--line:#4d625b;--fg:#f1faf6;--muted:#c0d0c8;--accent:#a9f4d9;--green:#65d5b4;--alt:#7aadc3;--hero:#082c25;--hero-ink:#fff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:1rem/1.53 system-ui,sans-serif}
+a{color:var(--accent);text-underline-offset:.2em}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.hero{background:var(--hero);color:var(--hero-ink);padding:2.4rem 1rem 2.8rem;border-bottom:5px solid var(--green)}
+.hero a,.skip:focus{color:#d9fff3}.wrap{max-width:72rem;margin:auto}.eyebrow{font-size:.85rem;letter-spacing:.085em;text-transform:uppercase;font-weight:650}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(2rem,4vw,3.8rem);line-height:1.04;letter-spacing:-.04em;margin:.4rem 0 .75rem}.hero p:not(.eyebrow){max-width:42rem;margin:.5rem 0 1.1rem}.hero nav{display:flex;flex-wrap:wrap;gap:.45rem 1.2rem}
+main{padding:1rem 1rem 2rem}h2{font-size:1.45rem;line-height:1.2;margin-bottom:.6rem}h3{font-size:1rem}.muted{color:var(--muted)}
+.summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.65rem;margin:0 0 1rem}.stat,.surface{background:var(--panel);border:1px solid var(--line);border-radius:.7rem}.stat{padding:.75rem 1rem}.stat strong{display:block;font-size:clamp(1.25rem,3vw,1.9rem);line-height:1.1;font-variant-numeric:tabular-nums}.stat span{font-size:.93rem;color:var(--muted)}
+.surface{padding:clamp(.85rem,2.4vw,1.5rem);margin-bottom:1rem}.controls{display:flex;align-items:end;flex-wrap:wrap;gap:.8rem;margin:.8rem 0 0}.controls label{display:block;font-weight:650}.controls>div{max-width:100%}input,button,select{font:inherit;color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:.35rem;padding:.45rem .6rem;min-height:44px;max-width:100%}input{width:11rem}select{width:min(24rem,100%)}button{cursor:pointer;background:var(--hero);color:#fff;font-weight:650}.formnote{min-height:1.5rem;margin-top:.35rem;color:var(--muted)}
+.wave-head{display:flex;justify-content:space-between;align-items:start;gap:.6rem;flex-wrap:wrap}.wave-meta{display:flex;gap:.3rem 1rem;flex-wrap:wrap;margin:.5rem 0 .9rem}.results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin:.5rem 0 1rem}.results>div{border:1px solid var(--line);border-radius:.35rem;padding:.55rem .65rem}.results strong{display:block;font-size:1.2rem}.linkrow{margin-top:.7rem}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:right;border-top:1px solid var(--line);padding:.5rem .3rem;overflow-wrap:anywhere}th:first-child,td:first-child{text-align:left}.label{display:inline-block;min-width:3.2ch;text-align:right}td .mini{display:block;background:var(--green);height:.35rem;margin-top:.18rem;border-radius:.2rem;max-width:100%;margin-left:auto}td.scenario .mini{background:var(--alt)}.disclaimer{border-left:3px solid var(--green);padding-left:.7rem;margin-top:.8rem}.skip{position:absolute;left:1rem;top:0;padding:.6rem;background:var(--hero);transform:translateY(-120%)}.skip:focus{transform:none}.notes p{margin-bottom:.75rem;overflow-wrap:anywhere}.notes ul{margin:.5rem 0;padding-left:1.25rem}.notes li{margin:.22rem 0}
+@media(max-width:625px){.summary{grid-template-columns:1fr 1fr}.results{grid-template-columns:1fr 1fr}.controls input{width:9rem}}
+@media(max-width:370px){.hero,.wrap main,main{padding-inline:.65rem}.results{grid-template-columns:1fr}.controls{align-items:flex-start}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to workload analysis</a>
+<header class="hero"><div class="wrap">
+<p class="eyebrow">Warehouse Workforce Planning · Shared evidence case</p>
+<h1>Balance the picks, not the headcount.</h1>
+<p>Explore how published work was allocated within each footwear warehouse picking wave. Compare it with an even workload split over the same listed operators.</p>
+<nav aria-label="Case navigation"><a href="https://rangane90.github.io/rangane90/workforce/">Original synthetic demo</a><a href="https://github.com/rangane90/warehouse-workforce-planning">Workforce repository</a><a href="https://data.mendeley.com/datasets/pf2w725pw3/1">Source data</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<noscript><p class="surface">Enable JavaScript to inspect the embedded wave records and try the scenario. The source data and repository remain available from the links above.</p></noscript>
+<section class="summary" aria-label="Published dataset summary" id="summary"></section>
+<section class="surface">
+<h2>Find a picking wave</h2>
+<p class="muted" id="lookup-scope">Choose an example or enter an exact wave ID.</p>
+<form class="controls" id="lookup">
+<div><label for="wave">Wave ID</label><input id="wave" maxlength="32" autocomplete="off" spellcheck="false" required aria-describedby="lookup-note"></div>
+<button type="submit">Show wave</button>
+<div><label for="example">Example waves</label><select id="example"><option value="">Choose an example</option></select></div>
+</form>
+<p class="formnote" id="lookup-note" role="status"></p>
+</section>
+<section class="surface" id="details" aria-labelledby="heading" hidden>
+<div class="wave-head"><h2 id="heading">Wave</h2><a id="lean" href="https://rangane90.github.io/rangane90/lean/warehouse-case/">Open this wave in the Lean case</a></div>
+<p class="wave-meta muted" id="meta"></p>
+<p id="observations" class="muted"></p>
+<div id="model-controls" class="controls"><div><label for="pace">Assumed units per operator-hour</label><input id="pace" type="number" min="1" max="600" step="1" value="60" aria-describedby="pace-help"></div></div>
+<p class="formnote" id="pace-help">Scenario input only. One common pace for every unit and operator.</p>
+<div class="results" id="results"></div>
+<table id="load-table"><caption>Planned units per listed operator in this wave</caption><thead><tr><th scope="col">Operator</th><th scope="col">Published</th><th scope="col">Balanced</th><th scope="col">Change</th></tr></thead><tbody id="load"></tbody></table>
+<p class="disclaimer" id="limit"></p>
+</section>
+<section class="surface notes" aria-labelledby="method">
+<h2 id="method">What the model can tell us</h2>
+<p>Keep the wave’s listed operators and assign whole planned units as evenly as possible. The lowest achievable peak under this unit-count model is the total planned units divided by the listed operators, rounded up. If there are extra units, give them to the currently busiest operators to minimize transfers among equally balanced solutions.</p>
+<p>The displayed peak hours are the busiest operator’s units divided by the assumed rate. The summed active picking effort stays constant at a shared rate. Travel, qualifications, shift overlap, availability, batching and packing are not modeled here. Treat the balanced split as a planning scenario, not an instruction to reassign work.</p>
+<p>Order creation dates are not pick times. Planned quantities are not measured completions. A wave without a matching pick file row is not a cancellation or proof of a missed order. Wave location coverage is a routing-data check, not a staffing constraint.</p>
+<p><strong>Source:</strong> Rodrigo Furlan de Assis, <a href="https://data.mendeley.com/datasets/pf2w725pw3/1">Order Picking Dataset from a Warehouse of a Footwear Manufacturing Company, v1 (CC BY 4.0)</a>. The researchers generated waves using real order inputs. This demo aggregates the published rows, anonymizes operator labels, and shows its own hypothetical workload plan.</p>
+<p id="validation" class="muted"></p>
+</section>
+</main>
+<script type="application/json" id="case-data">{"examples":["39770","36506","37320","36143","42484","33194","33216"],"summary":{"orderRows":122370,"pickRows":215192,"orderUnits":228195,"pickUnits":215192,"sharedWaves":9707,"orderOnlyWaves":77,"mappedPickRows":191583,"firstOrder":"2023-01-05T07:42","lastOrder":"2023-10-19T07:18"},"waves":[["33194",24,24,23,"2023-01-05",[[19,24]]],["33216",24,24,18,"2023-01-05",[[9,24]]],["36143",24,24,24,"2023-03-29",[[10,2],[21,22]]],["36506",24,24,24,"2023-04-05",[[7,1],[21,23]]],["37320",23,23,23,"2023-05-03",[[10,1],[21,22]]],["39770",24,24,24,"2023-07-03",[[1,1],[19,23]]],["42484",24,24,24,"2023-10-02",[[10,21],[18,3]]]],"defaultWave":"39770","stats":{"listedOperators":22,"multiOperatorWaves":88,"reducibleWaves":83,"medianPeakBefore":17.0,"medianPeakAfter":12.0},"examplesOnly":true,"snapshotSha256":"080dabc742197fd04e56af283dae02d9a5157ad036a82cd1c416b71d82934b44"}</script>
+<script>
+'use strict';
+const data=JSON.parse(document.getElementById('case-data').textContent);
+const byId=new Map(data.waves.map(r=>[r[0],r])), $=id=>document.getElementById(id);
+const fmt=new Intl.NumberFormat('en'), decimal=new Intl.NumberFormat('en',{maximumFractionDigits:2});
+const n=v=>fmt.format(v);
+const elem=(tag,text,klass)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(klass)e.className=klass;return e};
+const label=id=>'OP-'+String(id).padStart(3,'0');
+const lean='https://rangane90.github.io/rangane90/lean/warehouse-case/';
+let current;
+function balanced(list){
+ const ranked=[...list].sort((a,b)=>b[1]-a[1]||a[0]-b[0]), quantity=ranked.reduce((sum,r)=>sum+r[1],0);
+ const count=ranked.length, floor=count?Math.floor(quantity/count):0, remainder=count?quantity%count:0;
+ return new Map(ranked.map(([id],i)=>[id,floor+ +(i<remainder)]));
+}
+function box(title,amount,note){const d=elem('div',undefined,'stat');d.append(elem('strong',amount),elem('span',title));if(note)d.title=note;return d}
+const s=data.summary;
+$('lookup-scope').textContent=data.examplesOnly?'Explore the seven shared case-study waves below. Summary numbers use the full source snapshot.':'Choose an example or enter an exact wave ID. All source order waves are available, including unmatched ones.';
+$('summary').append(box('requested units',n(s.orderUnits)),box('planned picking units',n(s.pickUnits)),box('shared waves',n(s.sharedWaves)),box('order-only waves',n(s.orderOnlyWaves)));
+$('validation').textContent=n(data.stats.multiOperatorWaves)+' waves list more than one operator; '+n(data.stats.reducibleWaves)+' can reduce the peak unit allocation under this model. '+n(s.orderRows)+' order rows and '+n(s.pickRows)+' pick-plan rows were reconciled. Snapshot SHA-256: '+data.snapshotSha256;
+const leading=(data.examples.length?data.examples:[...new Set([data.defaultWave,...data.waves.filter(r=>r[2]&&r[2]===r[3]&&r[5].length>1).slice(0,3).map(r=>r[0]),data.waves.find(r=>!r[2])?.[0]])]).filter(id=>id&&byId.has(id));
+for(const id of leading){const row=byId.get(id), option=elem('option',id+' · '+(row[2]?n(row[2])+' planned units':'order only'));option.value=id;$('example').append(option)}
+function metric(title,value){const d=elem('div');d.append(elem('strong',value),elem('span',title,'muted'));return d}
+function updatePace(){
+ if(!current||!current[5].length)return;
+ const t=$('pace'), p=t.valueAsNumber, valid=Number.isInteger(p)&&p>=1&&p<=600;
+ const list=current[5], alt=balanced(list);
+ const before=Math.max(...list.map(r=>r[1])), after=Math.max(...alt.values()), moves=list.reduce((sum,r)=>sum+Math.max(0,r[1]-alt.get(r[0])),0);
+ const total=list.reduce((sum,r)=>sum+r[1],0);
+ $('results').replaceChildren(metric('peak planned units per operator',n(before)+' → '+n(after)),metric('units shifted between operators',n(moves)),metric('peak modeled active hours',valid?decimal.format(before/p)+' → '+decimal.format(after/p):'—'));
+ $('pace-help').textContent=valid?'Assumed pace only. Total modeled active effort is '+decimal.format(total/p)+' hours in either allocation.':'Enter a whole number between 1 and 600 to model effort.';
+}
+function draw(row){
+ current=row;
+ const [id,ordered,planned,mapped,firstOrder,alloc]=row;
+ $('details').hidden=false;$('wave').value=id;
+ $('heading').textContent='Wave '+id;
+ $('meta').replaceChildren(...[['Requested',ordered],['Planned to pick',planned],['Mapped to layout',mapped]].map(([k,v])=>elem('span',k+': '+n(v))));
+ $('observations').textContent=(firstOrder?'Earliest source order creation: '+firstOrder+'. ':'')+(alloc.length?n(alloc.length)+' operator label'+(alloc.length===1?'':'s')+' in the pick plan.':'No picking plan matched this order wave.');
+ const paired=data.examples.includes(id);
+ $('lean').href=paired?lean+'?'+new URLSearchParams({wave:id}):lean;
+ $('lean').textContent=!paired?'Open the Lean companion cases':mapped===planned&&planned?'Open this wave in the Lean case':'Check this wave’s route coverage in Lean';
+ const tbody=$('load'); tbody.replaceChildren();
+ $('load-table').hidden=!alloc.length;$('model-controls').hidden=!alloc.length;$('pace-help').hidden=!alloc.length;
+ $('results').replaceChildren();
+ $('limit').textContent=!alloc.length?'There is no published allocation to rebalance. Unmatched does not mean missed.':alloc.length===1?'One listed operator means no redistribution is possible under this scenario.':'Same listed operator pool, same total units. This is hypothetical, not a measured productivity result.';
+ if(!alloc.length)return;
+ const alt=balanced(alloc), top=Math.max(...alloc.map(r=>r[1]));
+ for(const [op,before] of [...alloc].sort((a,b)=>b[1]-a[1]||a[0]-b[0])){
+  const after=alt.get(op), delta=after-before, tr=elem('tr'), head=elem('th',label(op));head.scope='row';tr.append(head);
+  for(const [v,cls] of [[before,'baseline'],[after,'scenario']]){const td=elem('td',undefined,cls),bar=elem('span',undefined,'mini');bar.setAttribute('aria-hidden','true');bar.style.width=100*v/top+'%';td.append(elem('span',n(v),'label'),bar);tr.append(td);}
+  tr.append(elem('td',(delta>0?'+':'')+n(delta)));tbody.append(tr);
+ }
+ updatePace();
+}
+function choose(id,replace,announce){
+ const row=byId.get(id);
+ if(!row){$('lookup-note').textContent='No wave matched that ID. Use an example or enter the exact ID.';return false;}
+ draw(row);$('lookup-note').textContent=announce?'Showing wave '+id+'.':'';
+ if(replace){try{const u=new URL(location.href);u.searchParams.set('wave',id);history.replaceState(null,'',u)}catch{}}
+ return true;
+}
+$('lookup').addEventListener('submit',e=>{e.preventDefault();choose($('wave').value.trim(),true,true)});
+$('example').addEventListener('change',e=>{if(e.target.value)choose(e.target.value,true,true)});
+$('pace').addEventListener('input',updatePace);
+const wanted=new URLSearchParams(location.search).get('wave');
+if(wanted&&!byId.has(wanted)){$('lookup-note').textContent='The linked wave is not in this snapshot. Showing an example instead.';if(byId.has(data.defaultWave))draw(byId.get(data.defaultWave));}else if(wanted||data.defaultWave)choose(wanted||data.defaultWave,false,false);
+</script>
+</body></html>
