@@ -1,28 +1,36 @@
 <!doctype html>
-<html lang="en" data-demo="backlog">
+<html lang="en" data-demo="backlog" data-portfolio-page="backlog" data-track="demo">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Interactive order snapshot comparison and planner queue. A synthetic operations analytics case by Amit Rangane.">
   <meta name="theme-color" content="#111f2d">
-  <title>Order Backlog Review | Amit Rangane</title><script src="../portfolio-assets/demo-theme.js?v=audit-1"></script>
+  <title>Order Backlog Review | Amit Rangane</title>
   <link rel="stylesheet" href="style.css?v=audit-1">
   <script defer src="data.js"></script>
   <script defer src="app.js?v=audit-1"></script>
 <link rel="stylesheet" href="../portfolio-assets/demo-theme.css?v=audit-1">
+<link rel="stylesheet" href="../portfolio-assets/case-shell.css?v=1">
+<script src="../portfolio-assets/case-shell.js?v=1"></script>
 </head>
 <body>
+<header class="pf-case-bar"><div class="pf-case-frame pf-case-bar-inner">
+<a href="../" class="pf-case-brand"><span class="pf-case-sig" aria-hidden="true">AR</span><span>Amit Rangane<small>OPERATIONS ANALYTICS</small></span></a>
+<nav class="pf-case-nav" aria-label="Portfolio"><a href="../#work">All work</a><a class="pf-case-peer" href="real-data/">Public-data case</a><a href="https://github.com/rangane90/order-backlog-pipeline">Source code</a></nav>
+<button type="button" class="pf-case-theme" aria-label="Toggle dark mode" aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20.4 15.3A8.8 8.8 0 0 1 8.8 3.6a8.8 8.8 0 1 0 11.6 11.7Z"/></svg></button>
+</div></header>
   <a class="skip" href="#queue">Skip to order lines</a>
-  <header class="mast">
+  <header class="mast pf-case-cover">
     <div class="wrap">
-      <nav aria-label="Portfolio links"><a href="../#work">← All demos</a><a href="https://github.com/rangane90/order-backlog-pipeline">View source ↗</a> <a href="real-data/">Explore the public-data case</a></nav>
+      
       <p class="overline"><span>03</span> OPERATIONS ANALYTICS <i></i> RHEINWERK INDUSTRIAL</p>
       <h1>Weekly backlog review</h1>
+<p class="pf-case-kind">Fictional data · interactive demo</p>
       <p class="intro">What moved, which orders need action, and can the planner trust the comparison?</p>
       <div class="tags"><span>1–8 Jan 2027</span><span>2 sites</span><span>Synthetic data</span></div>
     </div>
   </header>
-  <main class="wrap">
+  <main class="wrap" id="pf-case-main" tabindex="-1">
     <section class="summary" aria-label="Snapshot summary">
       <div class="metric"><span id="delayed">2</span><h2>Delayed lines</h2><p>Planned date moved later</p></div>
       <div class="metric"><span id="overdue">6</span><h2>Overdue open units</h2><p>Past promise at cutoff</p></div>

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-portfolio-page="backlog" data-track="published">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Purchase-order receipt evidence | Amit Rangane</title>
@@ -9,15 +9,23 @@
 @media(prefers-color-scheme:dark){:root{--paper:#101820;--panel:#16222b;--line:#40515c;--ink:#f2f7fa;--muted:#b3c5cf;--accent:#97e7cb;--wash:#1b3c35;--bar:#79c5ae}}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.53 system-ui,sans-serif}.wrap{width:min(1020px,calc(100% - 32px));margin:auto}nav{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.95rem;margin-bottom:26px}a{color:var(--accent);text-underline-offset:.2em}a:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.hero{background:#112b3c;color:#f4f9fa;padding:clamp(24px,5vw,47px) 0}.hero a{color:#a1e8d0}.eyebrow,.tag{font-weight:750;letter-spacing:.08em;text-transform:uppercase;font-size:.80rem}.eyebrow{color:#a0e8ce}h1{font-size:clamp(2rem,6.1vw,4rem);line-height:1.04;letter-spacing:-.05em;max-width:16ch;margin:.2em 0 .35em}.hero p:last-child{max-width:62ch;color:#d9e8ef}.panel{margin:18px 0;border:1px solid var(--line);border-radius:11px;background:var(--panel);padding:clamp(15px,3vw,26px)}h2{font-size:1.5rem;line-height:1.15;letter-spacing:-.025em;margin:0 0 .45em}.panel p{color:var(--muted);max-width:72ch}.controls{display:flex;gap:10px 24px;flex-wrap:wrap;margin:15px 0}.controls label{display:block;font-weight:650;margin-bottom:4px}select{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:7px;min-height:44px;padding:5px 10px;max-width:100%}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:17px 0}.metrics div{padding:10px 13px;background:var(--wash);border-radius:8px;min-width:0}.metrics dt{font-size:.87rem;color:var(--muted)}.metrics dd{font-size:clamp(1.35rem,4vw,2rem);font-weight:755;margin:0;letter-spacing:-.025em;font-variant-numeric:tabular-nums}.age{list-style:none;padding:0;margin:13px 0}.age li{display:grid;grid-template-columns:7rem minmax(0,1fr) 4.5rem;align-items:center;gap:9px;margin:7px 0}.age strong{text-align:right;font-variant-numeric:tabular-nums}.bar{height:9px;background:var(--line);border-radius:8px;overflow:hidden}.bar i{display:block;width:0;height:100%;background:var(--bar)}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}table td,table th{padding:8px 6px;border-bottom:1px solid var(--line)}table th{text-align:left}table td:last-child,table thead th:last-child{text-align:right}.foot{padding:7px 0 25px;color:var(--muted);font-size:.93rem}.skip{position:absolute;top:3px;left:5px;transform:translateY(-140%);background:var(--panel);padding:7px}.skip:focus{transform:none;z-index:2}details summary{cursor:pointer;font-weight:650}summary:focus-visible{outline:3px solid var(--accent)}@media(max-width:580px){.metrics{grid-template-columns:1fr}.age li{grid-template-columns:5.8rem minmax(0,1fr) 3.65rem;gap:6px}.wrap{width:calc(100% - 24px)}}
 </style>
+<link rel="stylesheet" href="../../portfolio-assets/case-shell.css?v=1">
+<script src="../../portfolio-assets/case-shell.js?v=1"></script>
 </head>
-<body><a class="skip" href="#main">Skip to receipt analysis</a>
-<header class="hero"><div class="wrap">
-<nav aria-label="Case navigation"><a href="https://rangane90.github.io/rangane90/backlog/">Original fictional backlog demo</a><a href="https://github.com/rangane90/order-backlog-pipeline">Source on GitHub</a></nav>
+<body>
+<header class="pf-case-bar"><div class="pf-case-frame pf-case-bar-inner">
+<a href="../../" class="pf-case-brand"><span class="pf-case-sig" aria-hidden="true">AR</span><span>Amit Rangane<small>OPERATIONS ANALYTICS</small></span></a>
+<nav class="pf-case-nav" aria-label="Portfolio"><a href="../../#work">All work</a><a class="pf-case-peer" href="../">Fictional demo</a><a href="https://github.com/rangane90/order-backlog-pipeline">Source code</a></nav>
+<button type="button" class="pf-case-theme" aria-label="Toggle dark mode" aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20.4 15.3A8.8 8.8 0 0 1 8.8 3.6a8.8 8.8 0 1 0 11.6 11.7Z"/></svg></button>
+</div></header><a class="skip" href="#main">Skip to receipt analysis</a>
+<header class="hero pf-case-cover"><div class="wrap">
+
 <p class="eyebrow">Order backlog pipeline · Published-data companion</p>
 <h1>Rebuild the receipt review queue.</h1>
+<p class="pf-case-kind">Published-data case</p>
 <p>What could a procurement analyst have flagged by month-end, without reading later events in the log? This case reconstructs purchase-order line evidence from the BPI Challenge 2019 event log.</p>
 </div></header>
-<main id="main" class="wrap">
+<main id="main" class="wrap" tabindex="-1">
 <section class="panel" aria-labelledby="tracking">
 <h2 id="tracking">Review the month-end snapshot</h2>
 <p>Scope: lines with a recorded 2018 creation event and a goods-receipt flag in the published file. Dates are UTC, at end of day. The review queue is an evidence signal, not outstanding quantity or contractual late status.</p>

@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="en" data-demo="inventory">
+<html lang="en" data-demo="inventory" data-portfolio-page="inventory" data-track="demo">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shortage desk · Rheinwerk Industrial</title><script src="../portfolio-assets/demo-theme.js?v=audit-1"></script>
+<title>Shortage desk · Rheinwerk Industrial</title>
 <style>
 :root{color-scheme:light;--bg:#f4f3ed;--ink:#172a27;--muted:#4b625d;--line:#d6ded6;--pine:#103b33;--paper:#fffefa;--mint:#d4ead4;--red:#862e23;--peach:#ffeadc;--amber:#744008;--blue:#165399}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
@@ -31,11 +31,20 @@ main{padding:24px 0 46px}.panel{background:var(--paper);border:1px solid var(--l
 @media(max-width:520px){.filters label,.filters label.action-field{min-width:0;flex:1 1 43%}.filters label.action-field{flex-basis:100%}.filters button{min-width:90px}}
 @media(max-width:345px){.filters label{flex-basis:100%}}
 </style><link rel="stylesheet" href="../portfolio-assets/demo-theme.css?v=audit-1">
+<link rel="stylesheet" href="../portfolio-assets/case-shell.css?v=1">
+<script src="../portfolio-assets/case-shell.js?v=1"></script>
 </head>
-<body><nav aria-label="Portfolio demos" class="portfolio-nav"><a href="../#work">All portfolio demos</a><a href="https://github.com/rangane90/inventory-shortage-risk">Case study and source on GitHub</a> <a href="real-data/">Explore the public-data case</a></nav>
-<header><div class="container"><span class="brand">Rheinwerk Industrial</span><span class="small tag">Fictional data · planning case</span></div></header>
-<section class="hero"><div class="container"><div><div class="small">Material availability / Allocation desk</div><h1>Shortage Desk</h1><p>See what won't be ready on its need date, and where an inbound receipt can recover it.</p></div><div class="brief"><span class="small">Sample decision</span><p id="hero-text">WO-100/1 misses 2 drive couplings on January 8. Ask whether PO-017 can arrive before committing the installation.</p></div></div></section>
-<main class="container">
+<body>
+<a class="pf-case-skip" href="#pf-case-main">Skip to analysis</a>
+<header class="pf-case-bar"><div class="pf-case-frame pf-case-bar-inner">
+<a href="../" class="pf-case-brand"><span class="pf-case-sig" aria-hidden="true">AR</span><span>Amit Rangane<small>OPERATIONS ANALYTICS</small></span></a>
+<nav class="pf-case-nav" aria-label="Portfolio"><a href="../#work">All work</a><a class="pf-case-peer" href="real-data/">Public-data case</a><a href="https://github.com/rangane90/inventory-shortage-risk">Source code</a></nav>
+<button type="button" class="pf-case-theme" aria-label="Toggle dark mode" aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20.4 15.3A8.8 8.8 0 0 1 8.8 3.6a8.8 8.8 0 1 0 11.6 11.7Z"/></svg></button>
+</div></header>
+
+<section class="hero pf-case-cover"><div class="container"><div><div class="small">Rheinwerk Industrial · Material availability / Allocation desk</div><h1>Shortage Desk</h1>
+<p class="pf-case-kind">Fictional data · interactive demo</p><p>See what won't be ready on its need date, and where an inbound receipt can recover it.</p></div><div class="brief"><span class="small">Sample decision</span><p id="hero-text">WO-100/1 misses 2 drive couplings on January 8. Ask whether PO-017 can arrive before committing the installation.</p></div></div></section>
+<main class="container" id="pf-case-main" tabindex="-1">
 <section class="panel" id="static-summary" aria-labelledby="summary-title">
 <h2 id="summary-title">Snapshot summary</h2>
 <p class="sub">January 4, 2027 · Fictional planning snapshot</p>

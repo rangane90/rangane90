@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-portfolio-page="workforce" data-track="published">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -21,16 +21,24 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,t
 @media(max-width:625px){.summary{grid-template-columns:1fr 1fr}.results{grid-template-columns:1fr 1fr}.controls input{width:9rem}}
 @media(max-width:370px){.hero,.wrap main,main{padding-inline:.65rem}.results{grid-template-columns:1fr}.controls{align-items:flex-start}}
 </style>
+<link rel="stylesheet" href="../../portfolio-assets/case-shell.css?v=1">
+<script src="../../portfolio-assets/case-shell.js?v=1"></script>
 </head>
 <body>
+<header class="pf-case-bar"><div class="pf-case-frame pf-case-bar-inner">
+<a href="../../" class="pf-case-brand"><span class="pf-case-sig" aria-hidden="true">AR</span><span>Amit Rangane<small>OPERATIONS ANALYTICS</small></span></a>
+<nav class="pf-case-nav" aria-label="Portfolio"><a href="../../#work">All work</a><a class="pf-case-peer" href="../">Fictional demo</a><a href="https://github.com/rangane90/warehouse-workforce-planning">Source code</a></nav>
+<button type="button" class="pf-case-theme" aria-label="Toggle dark mode" aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20.4 15.3A8.8 8.8 0 0 1 8.8 3.6a8.8 8.8 0 1 0 11.6 11.7Z"/></svg></button>
+</div></header>
 <a class="skip" href="#main">Skip to workload analysis</a>
-<header class="hero"><div class="wrap">
+<header class="hero pf-case-cover"><div class="wrap">
 <p class="eyebrow">Warehouse Workforce Planning · Shared evidence case</p>
 <h1>Balance the picks, not the headcount.</h1>
+<p class="pf-case-kind">Published-data case</p>
 <p>Explore how published work was allocated within each footwear warehouse picking wave. Compare it with an even workload split over the same listed operators.</p>
-<nav aria-label="Case navigation"><a href="https://rangane90.github.io/rangane90/workforce/">Original synthetic demo</a><a href="https://github.com/rangane90/warehouse-workforce-planning">Workforce repository</a><a href="https://data.mendeley.com/datasets/pf2w725pw3/1">Source data</a></nav>
+
 </div></header>
-<main id="main" class="wrap">
+<main id="main" class="wrap" tabindex="-1">
 <noscript><p class="surface">Enable JavaScript to inspect the embedded wave records and try the scenario. The source data and repository remain available from the links above.</p></noscript>
 <section class="summary" aria-label="Published dataset summary" id="summary"></section>
 <section class="surface">

@@ -1,26 +1,34 @@
 <!doctype html>
-<html lang="en" data-demo="lean">
+<html lang="en" data-demo="lean" data-portfolio-page="lean" data-track="demo">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pick-to-Pack Handoff | Amit Rangane</title><script src="../portfolio-assets/demo-theme.js?v=audit-1"></script>
+<title>Pick-to-Pack Handoff | Amit Rangane</title>
 <meta name="description" content="Interactive Lean Six Sigma portfolio case. Compare a fictional warehouse baseline with simulated staging-lane improvements.">
 <link rel="stylesheet" href="style.css">
 <script defer src="app.js?v=audit-1"></script>
 <link rel="stylesheet" href="../portfolio-assets/demo-theme.css?v=audit-1">
+<link rel="stylesheet" href="../portfolio-assets/case-shell.css?v=1">
+<script src="../portfolio-assets/case-shell.js?v=1"></script>
 </head>
 <body>
+<header class="pf-case-bar"><div class="pf-case-frame pf-case-bar-inner">
+<a href="../" class="pf-case-brand"><span class="pf-case-sig" aria-hidden="true">AR</span><span>Amit Rangane<small>OPERATIONS ANALYTICS</small></span></a>
+<nav class="pf-case-nav" aria-label="Portfolio"><a href="../#work">All work</a><a class="pf-case-peer" href="warehouse-case/">Public-data case</a><a href="https://github.com/rangane90/lean-six-sigma-pick-to-pack">Source code</a></nav>
+<button type="button" class="pf-case-theme" aria-label="Toggle dark mode" aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20.4 15.3A8.8 8.8 0 0 1 8.8 3.6a8.8 8.8 0 1 0 11.6 11.7Z"/></svg></button>
+</div></header>
 <a class="skip" href="#main">Skip to content</a>
-<header class="hero">
+<header class="hero pf-case-cover">
   <div class="wrap">
-    <nav aria-label="Portfolio"><a href="../#work">← All demos</a><a href="https://github.com/rangane90/lean-six-sigma-pick-to-pack">Source on GitHub ↗</a> <a href="warehouse-case/">Explore the published-data case</a></nav>
+    
     <p class="eyebrow">Rheinwerk Industrial · Site A</p>
     <h1>Where pick-to-pack<br class="desktop"> slows down</h1>
+<p class="pf-case-kind">Fictional data · interactive demo</p>
     <p class="subtitle">A Lean Six Sigma case about handoff delays. Which change is worth piloting before you alter the warehouse layout?</p>
     <div class="chips"><span>Fictional data</span><span>4–8 Jan 2027 · Berlin time</span><span>DMAIC</span></div>
   </div>
 </header>
-<main id="main" class="wrap">
+<main id="main" class="wrap" tabindex="-1">
   <section class="summary" aria-label="Baseline and simulated results">
     <div class="card kpi"><span>Baseline late rate</span><strong>24.23%</strong><small>985 late / 4,065 eligible</small></div>
     <div class="card kpi feature" id="scenario-output" role="status" aria-live="polite" aria-atomic="true"><span id="scenario-name">Proposed · simulated</span><strong id="scenario-rate">18.99%</strong><small id="scenario-change">−5.24 pp vs. baseline · 772 late</small></div>
